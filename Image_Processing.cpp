@@ -17,7 +17,7 @@ void printMenu()
     cout << "Enter your choice: ";
 }
 
-void Grayscale(Image &image)
+void Grayscale(Image &image) // First filter (Mazen)
 {
     for (int i = 0; i < image.width; ++i)
     {
@@ -39,7 +39,7 @@ void Grayscale(Image &image)
     }
 }
 
-void InvertFilter(Image &image)
+void InvertFilter(Image &image) // Third filter (Moaz)
 {
     for (int i = 0; i < image.width; ++i)
     {
@@ -48,6 +48,20 @@ void InvertFilter(Image &image)
             for (int k = 0; k < 3; ++k)
             {
                 image(i, j, k) = 255 - image(i, j, k);
+            }
+        }
+    }
+}
+
+void flipImage(Image &image) // Fifth filter (Mazen)
+{
+    for (int i = 0; i < image.width / 2; ++i)
+    {
+        for (int j = 0; j < image.height; ++j)
+        {
+            for (int k = 0; k < 3; ++k)
+            {
+                std::swap(image(i, j, k), image(image.width - i - 1, j, k));
             }
         }
     }
@@ -83,7 +97,7 @@ int main()
 
             break;
         case 5:
-
+            flipImage(image);
             break;
         case 6:
 
