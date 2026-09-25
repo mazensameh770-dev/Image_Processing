@@ -17,6 +17,42 @@ void printMenu()
     cout << "Enter your choice: ";
 }
 
+void Grayscale(Image &image)
+{
+    for (int i = 0; i < image.width; ++i)
+    {
+        for (int j = 0; j < image.height; ++j)
+        {
+            unsigned int avg = 0;
+
+            for (int k = 0; k < 3; ++k)
+            {
+                avg += image(i, j, k);
+            }
+
+            avg /= 3;
+
+            image(i, j, 0) = avg;
+            image(i, j, 1) = avg;
+            image(i, j, 2) = avg;
+        }
+    }
+}
+
+void InvertFilter(Image &image)
+{
+    for (int i = 0; i < image.width; ++i)
+    {
+        for (int j = 0; j < image.height; ++j)
+        {
+            for (int k = 0; k < 3; ++k)
+            {
+                image(i, j, k) = 255 - image(i, j, k);
+            }
+        }
+    }
+}
+
 int main()
 {
     string filename;
@@ -35,22 +71,13 @@ int main()
         switch (choice)
         {
         case 1:
-
+            Grayscale(image);
             break;
         case 2:
 
             break;
         case 3:
-            for (int i = 0; i < image.width; ++i)
-            {
-                for (int j = 0; j < image.height; ++j)
-                {
-                    for (int k = 0; k < 3; ++k)
-                    {
-                        image(i,j,k) = 255 - image(i,j,k);
-                    }
-                }
-            }
+            InvertFilter(image);
             break;
         case 4:
 
@@ -80,4 +107,5 @@ int main()
         }
     }
 
-    return 0;}
+    return 0;
+}
