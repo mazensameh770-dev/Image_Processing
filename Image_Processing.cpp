@@ -81,7 +81,7 @@ void flipImage(Image &image) // Fifth filter (Mazen)
             {
                 for (int k = 0; k < 3; ++k)
                 {
-                    std::swap(image(i, j, k), image(image.width - i - 1, j, k));
+                    swap(image(i, j, k), image(image.width - i - 1, j, k));
                 }
             }
         }
@@ -94,7 +94,7 @@ void flipImage(Image &image) // Fifth filter (Mazen)
             {
                 for (int k = 0; k < 3; ++k)
                 {
-                    std::swap(image(i, j, k), image(i, image.height - j - 1, k));
+                    swap(image(i, j, k), image(i, image.height - j - 1, k));
                 }
             }
         }
@@ -149,15 +149,15 @@ void MergeImage(Image &image) // Ninth filter (Mazen)
                 {
                     for (int j = 0; j < maxH; ++j)
                     {
-                        int src1_i = i * image.width / maxW;
-                        int src1_j = j * image.height / maxH;
+                        int firstImage_i = i * image.width / maxW;
+                        int firstImage_j = j * image.height / maxH;
 
-                        int src2_i = i * secondImage.width / maxW;
-                        int src2_j = j * secondImage.height / maxH;
+                        int secondImage_i = i * secondImage.width / maxW;
+                        int secondImage_j = j * secondImage.height / maxH;
 
                         for (int k = 0; k < 3; ++k)
                         {
-                            mergedImage(i, j, k) = (image(src1_i, src1_j, k) + secondImage(src2_i, src2_j, k)) / 2;
+                            mergedImage(i, j, k) = (image(firstImage_i, firstImage_j, k) + secondImage(secondImage_i, secondImage_j, k)) / 2;
                         }
                     }
                 }
