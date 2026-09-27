@@ -112,6 +112,12 @@ void DarkenLightenImage(Image &image) //Seventh Filter (Moaz)
     float percentage; // Percentage of the brightness
     cin >> percentage;
 
+    if (percentage > 100 || percentage < -100)
+    {
+        cout <<"Invalid percentage!";
+        return;
+    }
+
     percentage /= 100;
 
     for (int i = 0; i < image.width; ++i)
@@ -129,7 +135,7 @@ void DarkenLightenImage(Image &image) //Seventh Filter (Moaz)
                     }
                     else
                     {
-                        image(i,j,k)*= (1+percentage); // Increases the brightness by the percentage
+                        image(i,j,k) *= (1+percentage); // Increases the brightness by the percentage
                     }
                 }
                 else
@@ -309,13 +315,37 @@ Image CropImage(Image &image) // Eleventh Filter (Moaz)
     }
 }
 
+void PurpleTint(Image &image) // Fifteenth Filter (Moaz)
+{
+    for (int i = 0; i < image.width; ++i)
+    {
+        for (int j = 0; j < image.height; ++j)
+        {
+            int newR = static_cast<int>(image(i, j, 0) * 1.19);
+            int newG = static_cast<int>(image(i, j, 1) * 0.8);
+            int newB = static_cast<int>(image(i, j, 2) * 1.2);
 
+            if (newR > 255) newR = 255;
+            if (newR < 0)   newR = 0;
+
+            if (newG > 255) newG = 255;
+            if (newG < 0)   newG = 0;
+
+            if (newB > 255) newB = 255;
+            if (newB < 0)   newB = 0;
+
+            image(i, j, 0) = static_cast<unsigned char>(newR);
+            image(i, j, 1) = static_cast<unsigned char>(newG);
+            image(i, j, 2) = static_cast<unsigned char>(newB);
+        }
+    }
+}
 
 int main()
 {
     string filename;
     cout << "Enter image filename to load: ";
-    cin >> filename;
+    getline(cin, filename);
 
     Image image(filename);
     int choice;
@@ -371,7 +401,7 @@ int main()
 
             break;
         case 15:
-
+            PurpleTint(image);
             break;
         case 16:
 
