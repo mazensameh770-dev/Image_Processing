@@ -1,4 +1,7 @@
 #include <iostream>
+#include <utility>
+#include <algorithm>
+#include <string>
 using namespace std;
 #include "Image_Class.h"
 
@@ -12,7 +15,15 @@ void printMenu()
     cout << "6) Rotate Image\n";
     cout << "7) Darken/Lighten Image\n";
     cout << "8) Resize Image\n";
-    cout << "9) Save Image\n";
+    cout << "9) Merge Image\n";
+    cout << "10) Detect Image Edges\n";
+    cout << "11) Crop Image\n";
+    cout << "12) Blur Image\n";
+    cout << "13) Wano sunlight fix Image\n";
+    cout << "14) Olt Tv Image\n";
+    cout << "15) Purple Tint Image\n";
+    cout << "16) Infrared photography Image\n";
+    cout << "17) Save Image\n";
     cout << "0) Exit\n";
     cout << "Enter your choice: ";
 }
@@ -55,15 +66,135 @@ void InvertFilter(Image &image) // Third filter (Moaz)
 
 void flipImage(Image &image) // Fifth filter (Mazen)
 {
-    for (int i = 0; i < image.width / 2; ++i)
+    cout << "Choose Flip Direction:\n";
+    cout << "1) Horizontal Flip\n";
+    cout << "2) Vertical Flip\n";
+    cout << "Enter choice: ";
+    int choice;
+    cin >> choice;
+
+    if (choice == 1) // Horizontal Flip <بالعرض>
     {
-        for (int j = 0; j < image.height; ++j)
+        for (int i = 0; i < image.width / 2; ++i)
         {
-            for (int k = 0; k < 3; ++k)
+            for (int j = 0; j < image.height; ++j)
             {
-                std::swap(image(i, j, k), image(image.width - i - 1, j, k));
+                for (int k = 0; k < 3; ++k)
+                {
+                    swap(image(i, j, k), image(image.width - i - 1, j, k));
+                }
             }
         }
+    }
+    else if (choice == 2) // Vertical Flip <بالطول>
+    {
+        for (int i = 0; i < image.width; ++i)
+        {
+            for (int j = 0; j < image.height / 2; ++j)
+            {
+                for (int k = 0; k < 3; ++k)
+                {
+                    swap(image(i, j, k), image(i, image.height - j - 1, k));
+                }
+            }
+        }
+    }
+    else
+    {
+        cout << "Invalid flip option.\n";
+    }
+}
+
+void MergeImage(Image &image) // Ninth filter (Mazen)
+{
+    string filename;
+    cout << "Enter the filename of the image to merge: ";
+    cin >> filename;
+
+    try
+    {
+        Image secondImage(filename);
+
+        // check if the images have the same dimensions <متساويه>
+        if (image.width == secondImage.width && image.height == secondImage.height)
+        {
+            for (int i = 0; i < image.width; ++i)
+            {
+                for (int j = 0; j < image.height; ++j)
+                {
+                    for (int k = 0; k < 3; ++k)
+                    {
+                        image(i, j, k) = (image(i, j, k) + secondImage(i, j, k)) / 2;
+                    }
+                }
+            }
+        }
+        else // if the images have different dimensions <مش نفس الطول>
+        {
+            cout << "\nImages have different sizes! Choose an option:\n";
+            cout << "1) Resize both to maximum width & height and merge\n";
+            cout << "2) Merge only the common (overlapping) area\n";
+            cout << "Enter choice: ";
+            int choice;
+            cin >> choice;
+
+            if (choice == 1)
+            {
+                int maxW = max(image.width, secondImage.width);
+                int maxH = max(image.height, secondImage.height);
+
+                Image mergedImage(maxW, maxH);
+
+                for (int i = 0; i < maxW; ++i)
+                {
+                    for (int j = 0; j < maxH; ++j)
+                    {
+                        int firstImage_i = i * image.width / maxW;
+                        int firstImage_j = j * image.height / maxH;
+
+                        int secondImage_i = i * secondImage.width / maxW;
+                        int secondImage_j = j * secondImage.height / maxH;
+
+                        for (int k = 0; k < 3; ++k)
+                        {
+                            mergedImage(i, j, k) = (image(firstImage_i, firstImage_j, k) + secondImage(secondImage_i, secondImage_j, k)) / 2;
+                        }
+                    }
+                }
+                image = mergedImage;
+            }
+            else if (choice == 2)
+            {
+                int minW = min(image.width, secondImage.width);
+                int minH = min(image.height, secondImage.height);
+
+                Image mergedImage(minW, minH);
+
+                for (int i = 0; i < minW; ++i)
+                {
+                    for (int j = 0; j < minH; ++j)
+                    {
+                        for (int k = 0; k < 3; ++k)
+                        {
+                            mergedImage(i, j, k) = (image(i, j, k) + secondImage(i, j, k)) / 2;
+                        }
+                    }
+                }
+                image = mergedImage;
+            }
+            else
+            {
+                cout << "Invalid merge option.\n";
+            }
+        }
+    }
+    catch (const exception &e)
+    {
+        cout << "Error loading merge image: " << e.what() << "\n";
+    }
+    catch (...)
+    {
+        cout << "Failed to open or merge image file.\n";
     }
 }
 
@@ -145,6 +276,30 @@ int main()
 
             break;
         case 9:
+            MergeImage(image);
+            break;
+        case 10:
+
+            break;
+        case 11:
+
+            break;
+        case 12:
+
+            break;
+        case 13:
+
+            break;
+        case 14:
+
+            break;
+        case 15:
+
+            break;
+        case 16:
+
+            break;
+        case 17:
             cout << "Enter filename to save: ";
             cin >> filename;
             image.saveImage(filename);
