@@ -105,6 +105,42 @@ void flipImage(Image &image) // Fifth filter (Mazen)
     }
 }
 
+void DarkenLightenImage(Image &image) //Seventh Filter (Moaz)
+{
+    cout << "Choose the percentage of Brightness from -100 to 100: ";
+
+    float percentage; // Percentage of the brightness
+    cin >> percentage;
+
+    percentage /= 100;
+
+    for (int i = 0; i < image.width; ++i)
+    {
+        for (int j = 0; j < image.height; ++j)
+        {
+            for (int k = 0; k < 3; ++k)
+            {
+                unsigned int tester = image(i,j,k); // A tester to know if I multiplied by 1.5 would exceed 255 or no
+                if (percentage > 0)
+                {
+                    if (tester * (1+percentage) > 255)
+                    {
+                        image(i,j,k) = 255;
+                    }
+                    else
+                    {
+                        image(i,j,k)*= (1+percentage); // Increases the brightness by the percentage
+                    }
+                }
+                else
+                {
+                    image(i,j,k) = image(i,j,k) * percentage * -1; // Decreases the brightness by the percentage
+                }
+            }
+        }
+    }
+}
+
 void MergeImage(Image &image) // Ninth filter (Mazen)
 {
     string filename;
@@ -198,41 +234,82 @@ void MergeImage(Image &image) // Ninth filter (Mazen)
     }
 }
 
-void DarkenLightenImage(Image &image) //Seventh Filter (Moaz)
+Image CropImage(Image &image) // Eleventh Filter (Moaz)
 {
-    cout << "Choose the percentage of Brightness from -100 to 100: ";
+    int x, y; // coordinates of the starting point
+    int width, height; // the dimension of the cropped image
 
-    float percentage; // Percentage of the brightness
-    cin >> percentage;
+    cout << "Enter the starting coordinates of the crop: ";
+    cin >> x >> y;
 
-    percentage /= 100;
-
-    for (int i = 0; i < image.width; ++i)
+    if (x < 0 || y < 0) // validates that the coordinates isn't negative
     {
-        for (int j = 0; j < image.height; ++j)
+        cout << "Start coordinates must be non-negative!\n";
+        return image;
+    }
+
+    cout << "Enter the dimensions of the cropped image (width and height)";
+    cin >> width >> height;
+
+    if (width <= 0 || height <= 0) // validates that the dimension is positive
+    {
+        cout << "Crop dimensions must be positive!\n";
+        return image;
+    }
+
+    if ((x + width) > image.width)
+    {
+        cout << "Crop region exceeds image width\n";
+        return image;
+    }
+    if ((y + height) > image.height)
+    {
+        cout << "Crop region exceeds image height\n";
+        return image;
+    }
+
+    Image croppedImage(width, height);
+
+    for (int i = 0; i < width; ++i)
+    {
+        for (int j = 0; j < height; ++j)
         {
+            int sourceRow = x + i;
+            int sourceCol = y + j;
             for (int k = 0; k < 3; ++k)
             {
-                unsigned int tester = image(i,j,k); // A tester to know if I multiplied by 1.5 would exceed 255 or no
-                if (percentage > 0)
-                {
-                    if (tester * (1+percentage) > 255)
-                    {
-                        image(i,j,k) = 255;
-                    }
-                    else
-                    {
-                        image(i,j,k)*= (1+percentage); // Increases the brightness by the percentage
-                    }
-                }
-                else
-                {
-                    image(i,j,k) = image(i,j,k) * percentage * -1; // Decreases the brightness by the percentage
-                }
+                croppedImage(i, j, k) = image(sourceRow, sourceCol, k);
             }
         }
     }
+
+    int choice;
+    cout << "1) Save\n";
+    cout << "2) Save as a copy\n";
+    cin >> choice;
+
+    if (choice == 1)
+    {
+        image = croppedImage;
+        return image;
+    }
+    else if (choice == 2)
+    {
+        string filename;
+        cout << "Enter filename to save: ";
+        cin >> filename;
+
+        croppedImage.saveImage(filename);
+        return croppedImage;
+    }
+    else
+    {
+        cout << "Invalid choice, returning original image unchanged.\n";
+        return image;
+    }
 }
+
+
 
 int main()
 {
@@ -282,7 +359,7 @@ int main()
 
             break;
         case 11:
-
+            CropImage(image);
             break;
         case 12:
 
