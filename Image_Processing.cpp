@@ -198,11 +198,11 @@ void MergeImage(Image &image) // Ninth filter (Mazen)
     }
 }
 
-void DarkenLightenImage(Image &image)
+void DarkenLightenImage(Image &image) //Seventh Filter (Moaz)
 {
     cout << "Choose the percentage of Brightness from -100 to 100: ";
 
-    float percentage;
+    float percentage; // Percentage of the brightness
     cin >> percentage;
 
     percentage /= 100;
@@ -213,7 +213,7 @@ void DarkenLightenImage(Image &image)
         {
             for (int k = 0; k < 3; ++k)
             {
-                unsigned int tester = image(i,j,k);
+                unsigned int tester = image(i,j,k); // A tester to know if I multiplied by 1.5 would exceed 255 or no
                 if (percentage > 0)
                 {
                     if (tester * (1+percentage) > 255)
@@ -222,12 +222,12 @@ void DarkenLightenImage(Image &image)
                     }
                     else
                     {
-                        image(i,j,k)*= (1+percentage);
+                        image(i,j,k)*= (1+percentage); // Increases the brightness by the percentage
                     }
                 }
                 else
                 {
-                    image(i,j,k) = image(i,j,k) * percentage * -1;
+                    image(i,j,k) = image(i,j,k) * percentage * -1; // Decreases the brightness by the percentage
                 }
             }
         }
