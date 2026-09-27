@@ -67,6 +67,42 @@ void flipImage(Image &image) // Fifth filter (Mazen)
     }
 }
 
+void DarkenLightenImage(Image &image)
+{
+    cout << "Choose the percentage of Brightness from -100 to 100: ";
+
+    float percentage;
+    cin >> percentage;
+
+    percentage /= 100;
+
+    for (int i = 0; i < image.width; ++i)
+    {
+        for (int j = 0; j < image.height; ++j)
+        {
+            for (int k = 0; k < 3; ++k)
+            {
+                unsigned int tester = image(i,j,k);
+                if (percentage > 0)
+                {
+                    if (tester * (1+percentage) > 255)
+                    {
+                        image(i,j,k) = 255;
+                    }
+                    else
+                    {
+                        image(i,j,k)*= (1+percentage);
+                    }
+                }
+                else
+                {
+                    image(i,j,k) = image(i,j,k) * percentage * -1;
+                }
+            }
+        }
+    }
+}
+
 int main()
 {
     string filename;
@@ -103,7 +139,7 @@ int main()
 
             break;
         case 7:
-
+            DarkenLightenImage(image);
             break;
         case 8:
 
