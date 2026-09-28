@@ -51,14 +51,14 @@ void Grayscale(Image &image) // First filter (Mazen)
 }
 
 
-void Black& White(Image &image)// Second filter (Marwan)
+void BlackAndWhite (Image &image)// Second filter (Marwan)
 {
     for (int i = 0; i < image.width; ++i)
     {
         for (int j = 0; j < image.height; ++j)
         {
-            float GrayScale = (image(i, j, 0) + image(i, j, 1) + image(i, j, 2)) / 3;
-                if(Grayscale >= 128)
+            float GrayAvg = (image(i, j, 0) + image(i, j, 1) + image(i, j, 2)) / 3;
+                if(GrayAvg >= 128)
                 {
                     image(i, j, 0) = 255;
                     image(i, j, 1) = 255;
@@ -278,7 +278,7 @@ int main()
             Grayscale(image);
             break;
         case 2:
-
+            BlackAndWhite(image);
             break;
         case 3:
             InvertFilter(image);
