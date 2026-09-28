@@ -1,3 +1,10 @@
+/*
+team members:-
+Mazen Sameh     ID: 20250523    Filters: 1, 5, 9, 13
+Marwan Yahia    ID: 20250631    Filters: 2, 6, 10, 14
+Moaz Nasser     ID: 20250653    Filters: 3, 7, 11, 15
+Aabed           ID: 20250654    Filters: 4, 8, 12, 16
+*/
 #include <iostream>
 #include <utility>
 #include <algorithm>
@@ -23,9 +30,98 @@ void printMenu()
     cout << "14) Olt Tv Image\n";
     cout << "15) Purple Tint Image\n";
     cout << "16) Infrared photography Image\n";
-    cout << "17) Save Image\n";
+    cout << "17) Load New Image\n";
+    cout << "18) Save Image\n";
     cout << "0) Exit\n";
     cout << "Enter your choice: ";
+}
+
+
+bool loadImageSafe(Image &image, string &currentFilename)
+{
+    while (true)
+    {
+        cout << "Enter image filename to load: ";
+        cin >> currentFilename;
+
+        try
+        {
+            image = Image(currentFilename);
+            cout << "Image loaded successfully!\n";
+            return true;
+        }
+        catch (const exception &e)
+        {
+            cout << "Error: Could not load image (" << e.what() << "). Please check the file name and extension and try again.\n";
+        }
+        catch (...)
+        {
+            cout << "Error: Failed to open file. Please make sure the file exists and has a valid extension.\n";
+        }
+    }
+}
+
+bool saveImageSafe(Image &image, string &currentFilename)
+{
+    cout << "\nSave Options:\n";
+    cout << "1) Save to same file (" << currentFilename << ")\n";
+    cout << "2) Save to a new file\n";
+    cout << "Enter choice: ";
+    int choice;
+    cin >> choice;
+
+    string targetFilename = currentFilename;
+    if (choice == 2)
+    {
+        cout << "Enter new filename (e.g. image.jpg, image.png): ";
+        cin >> targetFilename;
+    }
+
+    while (true)
+    {
+        try
+        {
+            image.saveImage(targetFilename);
+            cout << "Image saved successfully as '" << targetFilename << "'!\n";
+            currentFilename = targetFilename;
+            return true;
+        }
+        catch (const exception &e)
+        {
+            cout << "Error saving image: " << e.what() << "\n";
+        }
+        catch (...)
+        {
+            cout << "Error saving image! Please ensure the file extension is valid (.jpg, .bmp, .png, etc.).\n";
+        }
+
+        cout << "Do you want to try saving again? (y/n): ";
+        char retry;
+        cin >> retry;
+        if (retry != 'y' && retry != 'Y')
+        {
+            return false;
+        }
+        cout << "Enter new filename: ";
+        cin >> targetFilename;
+    }
+}
+
+void askToSaveIfModified(Image &image, string &currentFilename, bool &isModified)
+{
+    if (isModified)
+    {
+        cout << "You have unsaved changes. Do you want to save the current image? (y/n): ";
+        char ans;
+        cin >> ans;
+        if (ans == 'y' || ans == 'Y')
+        {
+            if (saveImageSafe(image, currentFilename))
+            {
+                isModified = false;
+            }
+        }
+    }
 }
 
 void Grayscale(Image &image) // First filter (Mazen)
@@ -315,6 +411,38 @@ Image CropImage(Image &image) // Eleventh Filter (Moaz)
     }
 }
 
+void WanoSunlightFix(Image &image) // Thirteenth Filter (Mazen)
+{
+    for (int i = 0; i < image.width; ++i)
+    {
+        for (int j = 0; j < image.height; ++j)
+        {
+            int newR = static_cast<int>(image(i, j, 0) * 1.2);
+            int newG = static_cast<int>(image(i, j, 1) * 1.1);
+            int newB = static_cast<int>(image(i, j, 2) * 0.9);
+
+            if (newR > 255)
+                newR = 255;
+            if (newR < 0)
+                newR = 0;
+
+            if (newG > 255)
+                newG = 255;
+            if (newG < 0)
+                newG = 0;
+
+            if (newB > 255)
+                newB = 255;
+            if (newB < 0)
+                newB = 0;
+
+            image(i, j, 0) = static_cast<unsigned char>(newR);
+            image(i, j, 1) = static_cast<unsigned char>(newG);
+            image(i, j, 2) = static_cast<unsigned char>(newB);
+        }
+    }
+}
+
 void PurpleTint(Image &image) // Fifteenth Filter (Moaz)
 {
     for (int i = 0; i < image.width; ++i)
@@ -343,11 +471,12 @@ void PurpleTint(Image &image) // Fifteenth Filter (Moaz)
 
 int main()
 {
+    Image image;
     string filename;
-    cout << "Enter image filename to load: ";
-    getline(cin, filename);
+    bool isModified = false;
 
-    Image image(filename);
+    loadImageSafe(image, filename);
+
     int choice;
     bool running = true;
 
@@ -360,58 +489,75 @@ int main()
         {
         case 1:
             Grayscale(image);
+            isModified = true;
             break;
         case 2:
 
             break;
         case 3:
             InvertFilter(image);
+            isModified = true;
             break;
         case 4:
 
             break;
         case 5:
             flipImage(image);
+            isModified = true;
             break;
         case 6:
 
             break;
         case 7:
             DarkenLightenImage(image);
+            isModified = true;
             break;
         case 8:
 
             break;
         case 9:
             MergeImage(image);
+            isModified = true;
             break;
         case 10:
 
             break;
         case 11:
             CropImage(image);
+            isModified = true;
             break;
         case 12:
 
             break;
         case 13:
-
+            WanoSunlightFix(image);
+            isModified = true;
             break;
         case 14:
 
             break;
         case 15:
             PurpleTint(image);
+            isModified = true;
             break;
         case 16:
 
             break;
         case 17:
-            cout << "Enter filename to save: ";
-            cin >> filename;
-            image.saveImage(filename);
+            askToSaveIfModified(image, filename, isModified);
+            if (loadImageSafe(image, filename))
+            {
+                isModified = false;
+            }
+            break;
+        case 18:
+            if (saveImageSafe(image, filename))
+            {
+                isModified = false;
+            }
             break;
         case 0:
+            askToSaveIfModified(image, filename, isModified);
             running = false;
             break;
         default:
