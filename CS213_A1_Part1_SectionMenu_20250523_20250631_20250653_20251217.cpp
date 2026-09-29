@@ -154,21 +154,22 @@ void BlackAndWhite (Image &image)// Second filter (Marwan)
         for (int j = 0; j < image.height; ++j)
         {
             float GrayAvg = (image(i, j, 0) + image(i, j, 1) + image(i, j, 2)) / 3;
-                if(GrayAvg >= 128)
-                {
-                    image(i, j, 0) = 255;
-                    image(i, j, 1) = 255;
-                    image(i, j, 2) = 255;
+            if(GrayAvg >= 128)
+            {
+                image(i, j, 0) = 255;
+                image(i, j, 1) = 255;
+                image(i, j, 2) = 255;
 
-                }
-                else 
-                {
-                    image(i, j, 0) = 0;
-                    image(i, j, 1) = 0;
-                    image(i, j, 2) = 0;
-                }
+            }
+            else
+            {
+                image(i, j, 0) = 0;
+                image(i, j, 1) = 0;
+                image(i, j, 2) = 0;
+            }
         }
-
+    }
+}
 void InvertFilter(Image &image) // Third filter (Moaz)
 {
     for (int i = 0; i < image.width; ++i)
@@ -256,6 +257,10 @@ void DarkenLightenImage(Image &image) //Seventh Filter (Moaz)
                     {
                         image(i,j,k) *= (1+percentage); // Increases the brightness by the percentage
                     }
+                }
+                else if (percentage == 0)
+                {
+                    return;
                 }
                 else
                 {
@@ -364,7 +369,7 @@ Image CropImage(Image &image) // Eleventh Filter (Moaz)
     int x, y; // coordinates of the starting point
     int width, height; // the dimension of the cropped image
 
-    cout << "Enter the starting coordinates of the crop: ";
+    cout << "Enter the starting coordinates of the crop (x,y): ";
     cin >> x >> y;
 
     if (x < 0 || y < 0) // validates that the coordinates isn't negative
@@ -373,7 +378,7 @@ Image CropImage(Image &image) // Eleventh Filter (Moaz)
         return image;
     }
 
-    cout << "Enter the dimensions of the cropped image (width and height)";
+    cout << "Enter the dimensions of the cropped image (width & height)";
     cin >> width >> height;
 
     if (width <= 0 || height <= 0) // validates that the dimension is positive
