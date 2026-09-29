@@ -184,6 +184,48 @@ void InvertFilter(Image &image) // Third filter (Moaz)
     }
 }
 
+void Frame() //4th filter (Aabed)
+{
+    if (!currentImage)
+    {
+        cout << "No image loaded!\n";
+        return;
+    }
+
+    int R, G, B;
+    cout << "Enter Red value: ";
+    cin >> R;
+    cout << "Enter Green value: ";
+    cin >> G;
+    cout << "Enter Blue value: ";
+    cin >> B;
+
+    int border = 100;
+    Image framed(currentImage->width + 2 * border, currentImage->height + 2 * border);
+
+    for (int x = 0; x < framed.width; x++)
+    {
+        for (int y = 0; y < framed.height; y++)
+        {
+            framed(x, y, 0) = R;
+            framed(x, y, 1) = G;
+            framed(x, y, 2) = B;
+        }
+    }
+
+    for (int x = 0; x < currentImage->width; x++)
+    {
+        for (int y = 0; y < currentImage->height; y++)
+        {
+            for (int c = 0; c < currentImage->channels; c++)
+                framed(x + border, y + border, c) = (*currentImage)(x, y, c);
+        }
+    }
+
+    *currentImage = framed;
+    cout << "Frame filter applied!\n";
+}
+
 void flipImage(Image &image) // Fifth filter (Mazen)
 {
     cout << "Choose Flip Direction:\n";
@@ -269,6 +311,48 @@ void DarkenLightenImage(Image &image) //Seventh Filter (Moaz)
             }
         }
     }
+}
+
+void Blur() //8th filter (Aabed)
+{
+    if (!currentImage)
+    {
+        cout << "No image loaded!\n";
+        return;
+    }
+
+    Image temp(currentImage->width, currentImage->height);
+
+    int radius = 5;
+    for (int x = 0; x < currentImage->width; x++)
+    {
+        for (int y = 0; y < currentImage->height; y++)
+        {
+            int R = 0, G = 0, B = 0, counter = 0;
+
+            for (int i = -radius; i <= radius; i++)
+            {
+                for (int j = -radius; j <= radius; j++)
+                {
+                    int newX = x + i, newY = y + j;
+                    if (newX >= 0 && newX < currentImage->width && newY >= 0 && newY < currentImage->height)
+                    {
+                        R += (*currentImage)(newX, newY, 0);
+                        G += (*currentImage)(newX, newY, 1);
+                        B += (*currentImage)(newX, newY, 2);
+                        counter++;
+                    }
+                }
+            }
+
+            temp(x, y, 0) = R / counter;
+            temp(x, y, 1) = G / counter;
+            temp(x, y, 2) = B / counter;
+        }
+    }
+
+    *currentImage = temp;
+    cout << "Blur filter applied!\n";
 }
 
 void MergeImage(Image &image) // Ninth filter (Mazen)
@@ -439,6 +523,53 @@ Image CropImage(Image &image) // Eleventh Filter (Moaz)
     }
 }
 
+void Resize() //12th filter (Aabed)
+{
+    if (!currentImage)
+    {
+        cout << "No image loaded!\n";
+        return;
+    }
+
+    int newW, newH;
+    cout << "Enter new width and height: ";
+    cin >> newW >> newH;
+
+    if (newW <= 0 || newH <= 0)
+    {
+        cout << "Invalid dimensions!\n";
+        return;
+    }
+
+    Image resized(newW, newH);
+
+    float scaleX = (float)currentImage->width / newW;
+    float scaleY = (float)currentImage->height / newH;
+
+    for (int x = 0; x < newW; x++)
+    {
+        for (int y = 0; y < newH; y++)
+        {
+            int srcX = (int)(x * scaleX);
+            int srcY = (int)(y * scaleY);
+
+            if (srcX >= currentImage->width)
+                srcX = currentImage->width - 1;
+            if (srcY >= currentImage->height)
+                srcY = currentImage->height - 1;
+
+            for (int c = 0; c < currentImage->channels; c++)
+            {
+                unsigned char px = (*currentImage)(srcX, srcY, c);
+                resized(x, y, c) = px;
+            }
+        }
+    }
+
+    *currentImage = resized;
+    cout << "Resize filter applied!\n";
+}
+
 void WanoSunlightFix(Image &image) // Thirteenth Filter (Mazen)
 {
     for (int i = 0; i < image.width; ++i)
@@ -497,6 +628,28 @@ void PurpleTint(Image &image) // Fifteenth Filter (Moaz)
     }
 }
 
+void Infrared(Image& image) //16th filter (Aabed)
+{
+    for (int i = 0; i < image.width; ++i)
+    {
+        for (int j = 0; j < image.height; ++j)
+        {
+            unsigned int avg = 0;
+
+            for (int k = 0; k < 3; ++k)
+            {
+                avg += image(i, j, k);
+            }
+
+            avg /= 3;
+
+            image(i, j, 0) = 255;
+            image(i, j, 1) = 255 - avg;
+            image(i, j, 2) = 255 - avg;
+        }
+    }
+}
+
 int main()
 {
     Image image;
@@ -527,7 +680,8 @@ int main()
             isModified = true;
             break;
         case 4:
-
+            Frame(image);
+            isModified = true;
             break;
         case 5:
             flipImage(image);
@@ -541,7 +695,8 @@ int main()
             isModified = true;
             break;
         case 8:
-
+            Blur(image);
+            isModified = true;
             break;
         case 9:
             MergeImage(image);
@@ -555,7 +710,8 @@ int main()
             isModified = true;
             break;
         case 12:
-
+            Resize(image);
+            isModified = true;
             break;
         case 13:
             WanoSunlightFix(image);
@@ -569,7 +725,8 @@ int main()
             isModified = true;
             break;
         case 16:
-
+            Infrared(image);
+            isModified = true;
             break;
         case 17:
             askToSaveIfModified(image, filename, isModified);
