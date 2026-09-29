@@ -9,6 +9,7 @@ Aabed Yasser    ID: 20251217    Filters: 4, 8, 12, 16
 #include <utility>
 #include <algorithm>
 #include <string>
+#include <limits>
 using namespace std;
 #include "Image_Class.h"
 
@@ -42,7 +43,13 @@ bool loadImageSafe(Image &image, string &currentFilename)
     while (true)
     {
         cout << "Enter image filename to load: ";
-        cin >> currentFilename;
+        if (!(cin >> currentFilename))
+        {
+            cout << "Invalid input!\n";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            continue;
+        }
 
         try
         {
@@ -68,13 +75,24 @@ bool saveImageSafe(Image &image, string &currentFilename)
     cout << "2) Save to a new file\n";
     cout << "Enter choice: ";
     int choice;
-    cin >> choice;
+    if (!(cin >> choice))
+    {
+        cout << "Invalid input!\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        choice = 0;
+    }
 
     string targetFilename = currentFilename;
     if (choice == 2)
     {
         cout << "Enter new filename (e.g. image.jpg, image.png): ";
-        cin >> targetFilename;
+        if (!(cin >> targetFilename))
+        {
+            cout << "Invalid filename!\n";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        }
     }
 
     while (true)
@@ -97,13 +115,24 @@ bool saveImageSafe(Image &image, string &currentFilename)
 
         cout << "Do you want to try saving again? (y/n): ";
         char retry;
-        cin >> retry;
+        if (!(cin >> retry))
+        {
+            cout << "Invalid input!\n";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            retry = 'n';
+        }
         if (retry != 'y' && retry != 'Y')
         {
             return false;
         }
         cout << "Enter new filename: ";
-        cin >> targetFilename;
+        if (!(cin >> targetFilename))
+        {
+            cout << "Invalid filename!\n";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        }
     }
 }
 
@@ -113,7 +142,12 @@ void askToSaveIfModified(Image &image, string &currentFilename, bool &isModified
     {
         cout << "You have unsaved changes. Do you want to save the current image? (y/n): ";
         char ans;
-        cin >> ans;
+        if (!(cin >> ans))
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            ans = 'n';
+        }
         if (ans == 'y' || ans == 'Y')
         {
             if (saveImageSafe(image, currentFilename))
@@ -184,45 +218,95 @@ void InvertFilter(Image &image) // Third filter (Moaz)
     }
 }
 
-void Frame() //4th filter (Aabed)
+void Frame(Image &image) //4th filter (Aabed)
 {
-    if (!currentImage)
+    cout << "Choose Frame Type:\n";
+    cout << "1) Simple Frame\n";
+    cout << "2) Fancy Frame\n";
+    cout << "Enter choice: ";
+    int choice;
+    if (!(cin >> choice))
     {
-        cout << "No image loaded!\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid choice.\n";
         return;
     }
 
-    int R, G, B;
-    cout << "Enter Red value: ";
-    cin >> R;
-    cout << "Enter Green value: ";
-    cin >> G;
-    cout << "Enter Blue value: ";
-    cin >> B;
+    int border = max(image.width, image.height) / 20;
+    if (border < 10) border = 10;
 
-    int border = 100;
-    Image framed(currentImage->width + 2 * border, currentImage->height + 2 * border);
+    Image framed(image.width + 2 * border, image.height + 2 * border);
 
-    for (int x = 0; x < framed.width; x++)
+    if (choice == 1)
     {
-        for (int y = 0; y < framed.height; y++)
+        int R, G, B;
+        cout << "Enter Red value: ";
+        if (!(cin >> R)) { cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n'); R = 0; }
+        cout << "Enter Green value: ";
+        if (!(cin >> G)) { cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n'); G = 0; }
+        cout << "Enter Blue value: ";
+        if (!(cin >> B)) { cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n'); B = 0; }
+
+        for (int x = 0; x < framed.width; x++)
         {
-            framed(x, y, 0) = R;
-            framed(x, y, 1) = G;
-            framed(x, y, 2) = B;
+            for (int y = 0; y < framed.height; y++)
+            {
+                framed(x, y, 0) = R;
+                framed(x, y, 1) = G;
+                framed(x, y, 2) = B;
+            }
+        }
+    }
+    else if (choice == 2)
+    {
+        int R, G, B;
+        cout << "Enter Red value: ";
+        if (!(cin >> R)) { cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n'); R = 0; }
+        cout << "Enter Green value: ";
+        if (!(cin >> G)) { cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n'); G = 0; }
+        cout << "Enter Blue value: ";
+        if (!(cin >> B)) { cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n'); B = 0; }
+
+        int innerBorder = border / 4;
+        if (innerBorder < 2) innerBorder = 2;
+
+        for (int x = 0; x < framed.width; x++)
+        {
+            for (int y = 0; y < framed.height; y++)
+            {
+                if (x >= border - innerBorder && x < framed.width - (border - innerBorder) &&
+                    y >= border - innerBorder && y < framed.height - (border - innerBorder))
+                {
+                    framed(x, y, 0) = 255;
+                    framed(x, y, 1) = 255;
+                    framed(x, y, 2) = 255;
+                }
+                else
+                {
+                    framed(x, y, 0) = R;
+                    framed(x, y, 1) = G;
+                    framed(x, y, 2) = B;
+                }
+            }
+        }
+    }
+    else
+    {
+        cout << "Invalid choice.\n";
+        return;
+    }
+
+    for (int x = 0; x < image.width; x++)
+    {
+        for (int y = 0; y < image.height; y++)
+        {
+            for (int c = 0; c < image.channels; c++)
+                framed(x + border, y + border, c) = image(x, y, c);
         }
     }
 
-    for (int x = 0; x < currentImage->width; x++)
-    {
-        for (int y = 0; y < currentImage->height; y++)
-        {
-            for (int c = 0; c < currentImage->channels; c++)
-                framed(x + border, y + border, c) = (*currentImage)(x, y, c);
-        }
-    }
-
-    *currentImage = framed;
+    image = framed;
     cout << "Frame filter applied!\n";
 }
 
@@ -233,7 +317,12 @@ void flipImage(Image &image) // Fifth filter (Mazen)
     cout << "2) Vertical Flip\n";
     cout << "Enter choice: ";
     int choice;
-    cin >> choice;
+    if (!(cin >> choice))
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        choice = 0;
+    }
 
     if (choice == 1) // Horizontal Flip <بالعرض>
     {
@@ -272,7 +361,13 @@ void DarkenLightenImage(Image &image) //Seventh Filter (Moaz)
     cout << "Choose the percentage of Brightness from -100 to 100: ";
 
     float percentage; // Percentage of the brightness
-    cin >> percentage;
+    if (!(cin >> percentage))
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid percentage!\n";
+        return;
+    }
 
     if (percentage > 100 || percentage < -100)
     {
@@ -313,20 +408,14 @@ void DarkenLightenImage(Image &image) //Seventh Filter (Moaz)
     }
 }
 
-void Blur() //8th filter (Aabed)
+void Blur(Image &image) //8th filter (Aabed)
 {
-    if (!currentImage)
-    {
-        cout << "No image loaded!\n";
-        return;
-    }
+    Image temp(image.width, image.height);
 
-    Image temp(currentImage->width, currentImage->height);
-
-    int radius = 5;
-    for (int x = 0; x < currentImage->width; x++)
+    int radius = 3;
+    for (int x = 0; x < image.width; x++)
     {
-        for (int y = 0; y < currentImage->height; y++)
+        for (int y = 0; y < image.height; y++)
         {
             int R = 0, G = 0, B = 0, counter = 0;
 
@@ -335,11 +424,11 @@ void Blur() //8th filter (Aabed)
                 for (int j = -radius; j <= radius; j++)
                 {
                     int newX = x + i, newY = y + j;
-                    if (newX >= 0 && newX < currentImage->width && newY >= 0 && newY < currentImage->height)
+                    if (newX >= 0 && newX < image.width && newY >= 0 && newY < image.height)
                     {
-                        R += (*currentImage)(newX, newY, 0);
-                        G += (*currentImage)(newX, newY, 1);
-                        B += (*currentImage)(newX, newY, 2);
+                        R += image(newX, newY, 0);
+                        G += image(newX, newY, 1);
+                        B += image(newX, newY, 2);
                         counter++;
                     }
                 }
@@ -351,7 +440,7 @@ void Blur() //8th filter (Aabed)
         }
     }
 
-    *currentImage = temp;
+    image = temp;
     cout << "Blur filter applied!\n";
 }
 
@@ -359,7 +448,13 @@ void MergeImage(Image &image) // Ninth filter (Mazen)
 {
     string filename;
     cout << "Enter the filename of the image to merge: ";
-    cin >> filename;
+    if (!(cin >> filename))
+    {
+        cout << "Invalid filename!\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
 
     try
     {
@@ -386,7 +481,12 @@ void MergeImage(Image &image) // Ninth filter (Mazen)
             cout << "2) Merge only the common (overlapping) area\n";
             cout << "Enter choice: ";
             int choice;
-            cin >> choice;
+            if (!(cin >> choice))
+            {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                choice = 0;
+            }
 
             if (choice == 1)
             {
@@ -448,38 +548,50 @@ void MergeImage(Image &image) // Ninth filter (Mazen)
     }
 }
 
-Image CropImage(Image &image) // Eleventh Filter (Moaz)
+void CropImage(Image &image) // Eleventh Filter (Moaz)
 {
     int x, y; // coordinates of the starting point
     int width, height; // the dimension of the cropped image
 
     cout << "Enter the starting coordinates of the crop (x,y): ";
-    cin >> x >> y;
+    if (!(cin >> x >> y))
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid coordinates!\n";
+        return;
+    }
 
     if (x < 0 || y < 0) // validates that the coordinates isn't negative
     {
         cout << "Start coordinates must be non-negative!\n";
-        return image;
+        return;
     }
 
     cout << "Enter the dimensions of the cropped image (width & height)";
-    cin >> width >> height;
+    if (!(cin >> width >> height))
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid dimensions!\n";
+        return;
+    }
 
     if (width <= 0 || height <= 0) // validates that the dimension is positive
     {
         cout << "Crop dimensions must be positive!\n";
-        return image;
+        return;
     }
 
     if ((x + width) > image.width)
     {
         cout << "Crop region exceeds image width\n";
-        return image;
+        return;
     }
     if ((y + height) > image.height)
     {
         cout << "Crop region exceeds image height\n";
-        return image;
+        return;
     }
 
     Image croppedImage(width, height);
@@ -488,11 +600,11 @@ Image CropImage(Image &image) // Eleventh Filter (Moaz)
     {
         for (int j = 0; j < height; ++j)
         {
-            int sourceRow = x + i;
-            int sourceCol = y + j;
+            int sourceX = x + i;
+            int sourceY = y + j;
             for (int k = 0; k < 3; ++k)
             {
-                croppedImage(i, j, k) = image(sourceRow, sourceCol, k);
+                croppedImage(i, j, k) = image(sourceX, sourceY, k);
             }
         }
     }
@@ -500,40 +612,51 @@ Image CropImage(Image &image) // Eleventh Filter (Moaz)
     int choice;
     cout << "1) Save\n";
     cout << "2) Save as a copy\n";
-    cin >> choice;
+    if (!(cin >> choice))
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        choice = 0;
+    }
 
     if (choice == 1)
     {
         image = croppedImage;
-        return image;
+        return;
     }
     else if (choice == 2)
     {
         string filename;
         cout << "Enter filename to save: ";
-        cin >> filename;
+        if (!(cin >> filename))
+        {
+            cout << "Invalid filename!\n";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            return;
+        }
 
         croppedImage.saveImage(filename);
-        return croppedImage;
+        return;
     }
     else
     {
         cout << "Invalid choice, returning original image unchanged.\n";
-        return image;
+        return;
     }
 }
 
-void Resize() //12th filter (Aabed)
+void Resize(Image &image) //12th filter (Aabed)
 {
-    if (!currentImage)
-    {
-        cout << "No image loaded!\n";
-        return;
-    }
-
     int newW, newH;
     cout << "Enter new width and height: ";
-    cin >> newW >> newH;
+    if (!(cin >> newW >> newH))
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid dimensions!\n";
+        return;
+    }
 
     if (newW <= 0 || newH <= 0)
     {
@@ -543,8 +666,8 @@ void Resize() //12th filter (Aabed)
 
     Image resized(newW, newH);
 
-    float scaleX = (float)currentImage->width / newW;
-    float scaleY = (float)currentImage->height / newH;
+    float scaleX = (float)image.width / newW;
+    float scaleY = (float)image.height / newH;
 
     for (int x = 0; x < newW; x++)
     {
@@ -553,20 +676,20 @@ void Resize() //12th filter (Aabed)
             int srcX = (int)(x * scaleX);
             int srcY = (int)(y * scaleY);
 
-            if (srcX >= currentImage->width)
-                srcX = currentImage->width - 1;
-            if (srcY >= currentImage->height)
-                srcY = currentImage->height - 1;
+            if (srcX >= image.width)
+                srcX = image.width - 1;
+            if (srcY >= image.height)
+                srcY = image.height - 1;
 
-            for (int c = 0; c < currentImage->channels; c++)
+            for (int c = 0; c < image.channels; c++)
             {
-                unsigned char px = (*currentImage)(srcX, srcY, c);
+                unsigned char px = image(srcX, srcY, c);
                 resized(x, y, c) = px;
             }
         }
     }
 
-    *currentImage = resized;
+    image = resized;
     cout << "Resize filter applied!\n";
 }
 
@@ -664,7 +787,12 @@ int main()
     while (running)
     {
         printMenu();
-        cin >> choice;
+        if (!(cin >> choice))
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            choice = -1;
+        }
 
         switch (choice)
         {
@@ -674,6 +802,7 @@ int main()
             break;
         case 2:
             BlackAndWhite(image);
+            isModified = true;
             break;
         case 3:
             InvertFilter(image);
