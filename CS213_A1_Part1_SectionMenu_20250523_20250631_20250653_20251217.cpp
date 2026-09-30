@@ -10,6 +10,8 @@ Aabed Yasser    ID: 20251217    Filters: 4, 8, 12, 16
 #include <algorithm>
 #include <string>
 #include <limits>
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 #include "Image_Class.h"
 
@@ -668,6 +670,13 @@ void DetectEdges(Image& image) //tenth filter (Marwan)
         }
     }
 
+    for (int j = 0; j < height; ++j)
+    {
+        edgeImage(width - 1, j, 0) = 255;
+        edgeImage(width - 1, j, 1) = 255;
+        edgeImage(width - 1, j, 2) = 255;
+    }
+
     image = edgeImage;
 }
 void CropImage(Image &image) // Eleventh Filter (Moaz)
@@ -985,7 +994,8 @@ int main()
             isModified = true;
             break;
         case 6:
-
+            rotateImage(image);
+            isModified = true;
             break;
         case 7:
             DarkenLightenImage(image);
@@ -1000,7 +1010,8 @@ int main()
             isModified = true;
             break;
         case 10:
-
+            DetectEdges(image);
+            isModified = true;
             break;
         case 11:
             CropImage(image);
@@ -1015,7 +1026,8 @@ int main()
             isModified = true;
             break;
         case 14:
-
+            TVEffect(image);
+            isModified = true;
             break;
         case 15:
             PurpleTint(image);
