@@ -693,9 +693,9 @@ void CropImage(Image &image) // Eleventh Filter (Moaz)
         return;
     }
 
-    if (x < 0 || y < 0) // validates that the coordinates isn't negative
+    if (x < 0 || y < 0 || x >= image.width || y >= image.height) // validates that the coordinates isn't negative and in the image's dimension
     {
-        cout << "Start coordinates must be non-negative!\n";
+        cout << "Start point outside image.\n";
         return;
     }
 
@@ -710,18 +710,13 @@ void CropImage(Image &image) // Eleventh Filter (Moaz)
 
     if (width <= 0 || height <= 0) // validates that the dimension is positive
     {
-        cout << "Crop dimensions must be positive!\n";
+        cout << "Dimensions must be positive!\n";
         return;
     }
 
-    if ((x + width) > image.width)
+    if (width > image.width - x || height > image.height - y)
     {
-        cout << "Crop region exceeds image width\n";
-        return;
-    }
-    if ((y + height) > image.height)
-    {
-        cout << "Crop region exceeds image height\n";
+        cout << "Crop exceeds the image.\n";
         return;
     }
 
@@ -887,8 +882,8 @@ void TVEffect(Image& image) //fourteenth filter (Marwan)
 
             for (int c = 0; c < 3; c++)
             {
-                int pixel = image.getPixel(x, y, c);
-                int newPixel = pixel + effect - vignette;
+                int pxl = image.getPixel(x, y, c);
+                int newPixel = pxl + effect - vignette;
 
                 if (newPixel < 0)
                     newPixel = 0;
