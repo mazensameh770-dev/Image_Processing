@@ -847,6 +847,52 @@ void WanoSunlightFix(Image &image) // Thirteenth Filter (Mazen)
     }
 }
 
+void TVEffect(Image& image) //fourteenth filter (Marwan)
+{
+    srand(time(0));
+
+    int centerX = image.width / 2;
+    int centerY = image.height / 2;
+
+    for (int y = 0; y < image.height; y++)
+    {
+        int lineNoise = rand() % 70 - 35;
+        bool darkLine = (rand() % 7 == 0);
+
+        for (int x = 0; x < image.width; x++)
+        {
+            int noise = rand() % 120 - 60;
+            int effect = noise + lineNoise;
+
+            if (darkLine)
+                effect -= 30;
+
+            double dx = (double)(x - centerX) / centerX;
+            double dy = (double)(y - centerY) / centerY;
+            double distance = sqrt(dx * dx + dy * dy);
+
+            int vignette = 0;
+
+            if (distance > 0.55)
+                vignette = (int)((distance - 0.55) * 100);
+
+            for (int c = 0; c < 3; c++)
+            {
+                int pixel = image.getPixel(x, y, c);
+                int newPixel = pixel + effect - vignette;
+
+                if (newPixel < 0)
+                    newPixel = 0;
+
+                if (newPixel > 255)
+                    newPixel = 255;
+
+                image.setPixel(x, y, c, newPixel);
+            }
+        }
+    }
+}
+
 void PurpleTint(Image &image) // Fifteenth Filter (Moaz)
 {
     for (int i = 0; i < image.width; ++i)
