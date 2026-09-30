@@ -180,8 +180,7 @@ void Grayscale(Image &image) // First filter (Mazen)
     }
 }
 
-
-void BlackAndWhite (Image &image)// Second filter (Marwan)
+void BlackAndWhite (Image &image) // Second filter (Marwan)
 {
     for (int i = 0; i < image.width; ++i)
     {
@@ -204,6 +203,7 @@ void BlackAndWhite (Image &image)// Second filter (Marwan)
         }
     }
 }
+
 void InvertFilter(Image &image) // Third filter (Moaz)
 {
     for (int i = 0; i < image.width; ++i)
@@ -218,7 +218,7 @@ void InvertFilter(Image &image) // Third filter (Moaz)
     }
 }
 
-void Frame(Image &image) //4th filter (Aabed)
+void Frame(Image &image) // Fourth filter (Aabed)
 {
     cout << "Choose Frame Type:\n";
     cout << "1) Simple Frame\n";
@@ -356,7 +356,7 @@ void flipImage(Image &image) // Fifth filter (Mazen)
     }
 }
 
-void DarkenLightenImage(Image &image) //Seventh Filter (Moaz)
+void DarkenLightenImage(Image &image) // Seventh Filter (Moaz)
 {
     cout << "Choose the percentage of Brightness from -100 to 100: ";
 
@@ -392,23 +392,23 @@ void DarkenLightenImage(Image &image) //Seventh Filter (Moaz)
                     }
                     else
                     {
-                        image(i,j,k) *= (1+percentage); // Increases the brightness by the percentage
+                        image(i,j,k) *= (1 + percentage); // Increases the brightness by the percentage
                     }
                 }
                 else if (percentage == 0)
                 {
                     return;
                 }
-                else
+                else if (percentage < 0)
                 {
-                    image(i,j,k) = image(i,j,k) * percentage * -1; // Decreases the brightness by the percentage
+                    image(i,j,k) *= (1 + percentage); // Decreases the brightness by the percentage
                 }
             }
         }
     }
 }
 
-void Blur(Image &image) //8th filter (Aabed)
+void Blur(Image &image) // Eighth filter (Aabed)
 {
     Image temp(image.width, image.height);
 
@@ -646,7 +646,7 @@ void CropImage(Image &image) // Eleventh Filter (Moaz)
     }
 }
 
-void Resize(Image &image) //12th filter (Aabed)
+void Resize(Image &image) // Twelfth filter (Aabed)
 {
     int newW, newH;
     cout << "Enter new width and height: ";
@@ -751,7 +751,7 @@ void PurpleTint(Image &image) // Fifteenth Filter (Moaz)
     }
 }
 
-void Infrared(Image& image) //16th filter (Aabed)
+void Infrared(Image& image) // Sixteenth filter (Aabed)
 {
     for (int i = 0; i < image.width; ++i)
     {
