@@ -355,7 +355,83 @@ void flipImage(Image &image) // Fifth filter (Mazen)
         cout << "Invalid flip option.\n";
     }
 }
+void rotateImage(Image& image) //sixth filter (Marwan)
+{
+    int choice;
+    cout << "Enter rotation angle (90, 180, 270): ";
+    cin >> choice;
 
+    int old_width = image.width;
+    int old_height = image.height;
+
+    if (choice == 90)
+    {
+        Image rotated(old_height, old_width);
+
+        for (int i = 0; i < old_width; ++i)
+        {
+            for (int j = 0; j < old_height; ++j)
+            {
+                int new_x = old_height - 1 - j;
+                int new_y = i;
+
+                for (int k = 0; k < 3; ++k)
+                {
+                    rotated(new_x, new_y, k) = image(i, j, k);
+                }
+            }
+        }
+
+        image = rotated;
+    }
+
+    else if (choice == 180)
+    {
+        Image rotated(old_width, old_height);
+
+        for (int i = 0; i < old_width; ++i)
+        {
+            for (int j = 0; j < old_height; ++j)
+            {
+                int new_x = old_width - 1 - i;
+                int new_y = old_height - 1 - j;
+
+                for (int k = 0; k < 3; ++k)
+                {
+                    rotated(new_x, new_y, k) = image(i, j, k);
+                }
+            }
+        }
+
+        image = rotated;
+    }
+
+    else if (choice == 270)
+    {
+        Image rotated(old_height, old_width);
+
+        for (int i = 0; i < old_width; ++i)
+        {
+            for (int j = 0; j < old_height; ++j)
+            {
+                int new_x = j;
+                int new_y = old_width - 1 - i;
+
+                for (int k = 0; k < 3; ++k)
+                {
+                    rotated(new_x, new_y, k) = image(i, j, k);
+                }
+            }
+        }
+
+        image = rotated;
+    }
+
+    else
+    {
+        cout << "Invalid angle!" << endl;
+    }
+}
 void DarkenLightenImage(Image &image) // Seventh Filter (Moaz)
 {
     cout << "Choose the percentage of Brightness from -100 to 100: ";
