@@ -623,7 +623,53 @@ void MergeImage(Image &image) // Ninth filter (Mazen)
         cout << "Failed to open or merge image file.\n";
     }
 }
+void DetectEdges(Image& image) //tenth filter (Marwan)
+{
+    int width = image.width;
+    int height = image.height;
 
+    Image grayImage(width, height);
+    Image edgeImage(width, height);
+
+    //Convert to GrayScale
+    for (int i = 0; i < width; ++i)
+    {
+        for (int j = 0; j < height; ++j)
+        {
+            float gray = (image(i, j, 0) + image(i, j, 1) + image(i, j, 2)) / 3.0f;
+            grayImage(i, j, 0) = gray;
+            grayImage(i, j, 1) = gray;
+            grayImage(i, j, 2) = gray;
+        }
+    }
+
+    // Detect edges
+    for (int i = 0; i < width - 1; ++i)
+    {
+        for (int j = 0; j < height; ++j)
+        {
+            int current = grayImage(i, j, 0);
+            int next = grayImage(i + 1, j, 0);
+
+            int difference = abs(current - next);
+
+            if (difference > 30)
+            {
+                edgeImage(i, j, 0) = 0;
+                edgeImage(i, j, 1) = 0;
+                edgeImage(i, j, 2) = 0;
+            }
+            else
+            {
+                edgeImage(i, j, 0) = 255;
+                edgeImage(i, j, 1) = 255;
+                edgeImage(i, j, 2) = 255;
+            }
+        }
+    }
+
+    image = edgeImage;
+}
 void CropImage(Image &image) // Eleventh Filter (Moaz)
 {
     int x, y; // coordinates of the starting point
