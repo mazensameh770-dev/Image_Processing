@@ -1,9 +1,9 @@
 /*
-team members:-  S13,S14
-Mazen Sameh     ID: 20250523    Filters: 1, 5, 9,  13 Menu Maker
-Marwan Yahia    ID: 20250631    Filters: 2, 6, 10, 14
-Moaz Nasser     ID: 20250653    Filters: 3, 7, 11, 15
-Aabed Yasser    ID: 20251217    Filters: 4, 8, 12, 16
+team members:-  
+Mazen Sameh     ID: 20250523    Filters: 1, 5, 9,  13, 17, 18 Menu Maker S1 & S2
+Marwan Yahia    ID: 20250631    Filters: 2, 6, 10, 14  S19 & S20
+Moaz Nasser     ID: 20250653    Filters: 3, 7, 11, 15  S35 & S36
+Aabed Yasser    ID: 20251217    Filters: 4, 8, 12, 16  S35 & S36
 */
 #include <iostream>
 #include <utility>
@@ -12,6 +12,7 @@ Aabed Yasser    ID: 20251217    Filters: 4, 8, 12, 16
 #include <limits>
 #include <cstdlib>
 #include <ctime>
+#include <cmath>
 using namespace std;
 #include "Image_Class.h"
 
@@ -33,8 +34,10 @@ void printMenu()
     cout << "14) Olt Tv Image\n";
     cout << "15) Purple Tint Image\n";
     cout << "16) Infrared photography Image\n";
-    cout << "17) Load New Image\n";
-    cout << "18) Save Image\n";
+    cout << "17) Image Skewing\n";
+    cout << "18) Oil painting\n";
+    cout << "19) Load New Image\n";
+    cout << "20) Save Image\n";
     cout << "0) Exit\n";
     cout << "Enter your choice: ";
 }
@@ -182,19 +185,18 @@ void Grayscale(Image &image) // First filter (Mazen)
     }
 }
 
-void BlackAndWhite (Image &image) // Second filter (Marwan)
+void BlackAndWhite(Image &image) // Second filter (Marwan)
 {
     for (int i = 0; i < image.width; ++i)
     {
         for (int j = 0; j < image.height; ++j)
         {
             float GrayAvg = (image(i, j, 0) + image(i, j, 1) + image(i, j, 2)) / 3;
-            if(GrayAvg >= 128)
+            if (GrayAvg >= 128)
             {
                 image(i, j, 0) = 255;
                 image(i, j, 1) = 255;
                 image(i, j, 2) = 255;
-
             }
             else
             {
@@ -236,7 +238,8 @@ void Frame(Image &image) // Fourth filter (Aabed)
     }
 
     int border = max(image.width, image.height) / 20;
-    if (border < 10) border = 10;
+    if (border < 10)
+        border = 10;
 
     Image framed(image.width + 2 * border, image.height + 2 * border);
 
@@ -244,11 +247,26 @@ void Frame(Image &image) // Fourth filter (Aabed)
     {
         int R, G, B;
         cout << "Enter Red value: ";
-        if (!(cin >> R)) { cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n'); R = 0; }
+        if (!(cin >> R))
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            R = 0;
+        }
         cout << "Enter Green value: ";
-        if (!(cin >> G)) { cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n'); G = 0; }
+        if (!(cin >> G))
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            G = 0;
+        }
         cout << "Enter Blue value: ";
-        if (!(cin >> B)) { cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n'); B = 0; }
+        if (!(cin >> B))
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            B = 0;
+        }
 
         for (int x = 0; x < framed.width; x++)
         {
@@ -264,14 +282,30 @@ void Frame(Image &image) // Fourth filter (Aabed)
     {
         int R, G, B;
         cout << "Enter Red value: ";
-        if (!(cin >> R)) { cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n'); R = 0; }
+        if (!(cin >> R))
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            R = 0;
+        }
         cout << "Enter Green value: ";
-        if (!(cin >> G)) { cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n'); G = 0; }
+        if (!(cin >> G))
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            G = 0;
+        }
         cout << "Enter Blue value: ";
-        if (!(cin >> B)) { cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n'); B = 0; }
+        if (!(cin >> B))
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            B = 0;
+        }
 
         int innerBorder = border / 4;
-        if (innerBorder < 2) innerBorder = 2;
+        if (innerBorder < 2)
+            innerBorder = 2;
 
         for (int x = 0; x < framed.width; x++)
         {
@@ -357,7 +391,7 @@ void flipImage(Image &image) // Fifth filter (Mazen)
         cout << "Invalid flip option.\n";
     }
 }
-void rotateImage(Image& image) //sixth filter (Marwan)
+void rotateImage(Image &image) // sixth filter (Marwan)
 {
     int choice;
     cout << "Enter rotation angle (90, 180, 270): ";
@@ -449,7 +483,7 @@ void DarkenLightenImage(Image &image) // Seventh Filter (Moaz)
 
     if (percentage > 100 || percentage < -100)
     {
-        cout <<"Invalid percentage!";
+        cout << "Invalid percentage!";
         return;
     }
 
@@ -461,16 +495,16 @@ void DarkenLightenImage(Image &image) // Seventh Filter (Moaz)
         {
             for (int k = 0; k < 3; ++k)
             {
-                unsigned int tester = image(i,j,k); // A tester to know if I multiplied by 1.5 would exceed 255 or no
+                unsigned int tester = image(i, j, k); // A tester to know if I multiplied by 1.5 would exceed 255 or no
                 if (percentage > 0)
                 {
-                    if (tester * (1+percentage) > 255)
+                    if (tester * (1 + percentage) > 255)
                     {
-                        image(i,j,k) = 255;
+                        image(i, j, k) = 255;
                     }
                     else
                     {
-                        image(i,j,k) *= (1 + percentage); // Increases the brightness by the percentage
+                        image(i, j, k) *= (1 + percentage); // Increases the brightness by the percentage
                     }
                 }
                 else if (percentage == 0)
@@ -479,47 +513,58 @@ void DarkenLightenImage(Image &image) // Seventh Filter (Moaz)
                 }
                 else if (percentage < 0)
                 {
-                    image(i,j,k) *= (1 + percentage); // Decreases the brightness by the percentage
+                    image(i, j, k) *= (1 + percentage); // Decreases the brightness by the percentage
                 }
             }
         }
     }
 }
 
-void Blur(Image &image) // Eighth filter (Aabed)
+void Resize(Image &image) // Eighth filter (Aabed)
 {
-    Image temp(image.width, image.height);
-
-    int radius = 3;
-    for (int x = 0; x < image.width; x++)
+    int newW, newH;
+    cout << "Enter new width and height: ";
+    if (!(cin >> newW >> newH))
     {
-        for (int y = 0; y < image.height; y++)
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid dimensions!\n";
+        return;
+    }
+
+    if (newW <= 0 || newH <= 0)
+    {
+        cout << "Invalid dimensions!\n";
+        return;
+    }
+
+    Image resized(newW, newH);
+
+    float scaleX = (float)image.width / newW;
+    float scaleY = (float)image.height / newH;
+
+    for (int x = 0; x < newW; x++)
+    {
+        for (int y = 0; y < newH; y++)
         {
-            int R = 0, G = 0, B = 0, counter = 0;
+            int srcX = (int)(x * scaleX);
+            int srcY = (int)(y * scaleY);
 
-            for (int i = -radius; i <= radius; i++)
+            if (srcX >= image.width)
+                srcX = image.width - 1;
+            if (srcY >= image.height)
+                srcY = image.height - 1;
+
+            for (int c = 0; c < image.channels; c++)
             {
-                for (int j = -radius; j <= radius; j++)
-                {
-                    int newX = x + i, newY = y + j;
-                    if (newX >= 0 && newX < image.width && newY >= 0 && newY < image.height)
-                    {
-                        R += image(newX, newY, 0);
-                        G += image(newX, newY, 1);
-                        B += image(newX, newY, 2);
-                        counter++;
-                    }
-                }
+                unsigned char px = image(srcX, srcY, c);
+                resized(x, y, c) = px;
             }
-
-            temp(x, y, 0) = R / counter;
-            temp(x, y, 1) = G / counter;
-            temp(x, y, 2) = B / counter;
         }
     }
 
-    image = temp;
-    cout << "Blur filter applied!\n";
+    image = resized;
+    cout << "Resize filter applied!\n";
 }
 
 void MergeImage(Image &image) // Ninth filter (Mazen)
@@ -625,7 +670,7 @@ void MergeImage(Image &image) // Ninth filter (Mazen)
         cout << "Failed to open or merge image file.\n";
     }
 }
-void DetectEdges(Image& image) //tenth filter (Marwan)
+void DetectEdges(Image &image) // tenth filter (Marwan)
 {
     int width = image.width;
     int height = image.height;
@@ -633,7 +678,7 @@ void DetectEdges(Image& image) //tenth filter (Marwan)
     Image grayImage(width, height);
     Image edgeImage(width, height);
 
-    //Convert to GrayScale
+    // Convert to GrayScale
     for (int i = 0; i < width; ++i)
     {
         for (int j = 0; j < height; ++j)
@@ -681,7 +726,7 @@ void DetectEdges(Image& image) //tenth filter (Marwan)
 }
 void CropImage(Image &image) // Eleventh Filter (Moaz)
 {
-    int x, y; // coordinates of the starting point
+    int x, y;          // coordinates of the starting point
     int width, height; // the dimension of the cropped image
 
     cout << "Enter the starting coordinates of the crop (x,y): ";
@@ -772,51 +817,40 @@ void CropImage(Image &image) // Eleventh Filter (Moaz)
     }
 }
 
-void Resize(Image &image) // Twelfth filter (Aabed)
+void Blur(Image &image) // Twelfth filter (Aabed)
 {
-    int newW, newH;
-    cout << "Enter new width and height: ";
-    if (!(cin >> newW >> newH))
+    Image temp(image.width, image.height);
+
+    int radius = 3;
+    for (int x = 0; x < image.width; x++)
     {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid dimensions!\n";
-        return;
-    }
-
-    if (newW <= 0 || newH <= 0)
-    {
-        cout << "Invalid dimensions!\n";
-        return;
-    }
-
-    Image resized(newW, newH);
-
-    float scaleX = (float)image.width / newW;
-    float scaleY = (float)image.height / newH;
-
-    for (int x = 0; x < newW; x++)
-    {
-        for (int y = 0; y < newH; y++)
+        for (int y = 0; y < image.height; y++)
         {
-            int srcX = (int)(x * scaleX);
-            int srcY = (int)(y * scaleY);
+            int R = 0, G = 0, B = 0, counter = 0;
 
-            if (srcX >= image.width)
-                srcX = image.width - 1;
-            if (srcY >= image.height)
-                srcY = image.height - 1;
-
-            for (int c = 0; c < image.channels; c++)
+            for (int i = -radius; i <= radius; i++)
             {
-                unsigned char px = image(srcX, srcY, c);
-                resized(x, y, c) = px;
+                for (int j = -radius; j <= radius; j++)
+                {
+                    int newX = x + i, newY = y + j;
+                    if (newX >= 0 && newX < image.width && newY >= 0 && newY < image.height)
+                    {
+                        R += image(newX, newY, 0);
+                        G += image(newX, newY, 1);
+                        B += image(newX, newY, 2);
+                        counter++;
+                    }
+                }
             }
+
+            temp(x, y, 0) = R / counter;
+            temp(x, y, 1) = G / counter;
+            temp(x, y, 2) = B / counter;
         }
     }
 
-    image = resized;
-    cout << "Resize filter applied!\n";
+    image = temp;
+    cout << "Blur filter applied!\n";
 }
 
 void WanoSunlightFix(Image &image) // Thirteenth Filter (Mazen)
@@ -851,7 +885,7 @@ void WanoSunlightFix(Image &image) // Thirteenth Filter (Mazen)
     }
 }
 
-void TVEffect(Image& image) //fourteenth filter (Marwan)
+void TVEffect(Image &image) // fourteenth filter (Marwan)
 {
     srand(time(0));
 
@@ -907,14 +941,20 @@ void PurpleTint(Image &image) // Fifteenth Filter (Moaz)
             int newG = static_cast<int>(image(i, j, 1) * 0.8);
             int newB = static_cast<int>(image(i, j, 2) * 1.2);
 
-            if (newR > 255) newR = 255;
-            if (newR < 0)   newR = 0;
+            if (newR > 255)
+                newR = 255;
+            if (newR < 0)
+                newR = 0;
 
-            if (newG > 255) newG = 255;
-            if (newG < 0)   newG = 0;
+            if (newG > 255)
+                newG = 255;
+            if (newG < 0)
+                newG = 0;
 
-            if (newB > 255) newB = 255;
-            if (newB < 0)   newB = 0;
+            if (newB > 255)
+                newB = 255;
+            if (newB < 0)
+                newB = 0;
 
             image(i, j, 0) = static_cast<unsigned char>(newR);
             image(i, j, 1) = static_cast<unsigned char>(newG);
@@ -923,7 +963,7 @@ void PurpleTint(Image &image) // Fifteenth Filter (Moaz)
     }
 }
 
-void Infrared(Image& image) // Sixteenth filter (Aabed)
+void Infrared(Image &image) // Sixteenth filter (Aabed)
 {
     for (int i = 0; i < image.width; ++i)
     {
@@ -943,6 +983,139 @@ void Infrared(Image& image) // Sixteenth filter (Aabed)
             image(i, j, 2) = 255 - avg;
         }
     }
+}
+
+void SkewImage(Image &image) // Filter 17 (Mazen - Bouns Level)
+{
+    double angleDegree;
+    cout << "Enter skew angle in degrees (e.g., 20 or 30): ";
+    if (!(cin >> angleDegree))
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
+    double rad = angleDegree * 3.14159265358979323846 / 180.0;
+    double tanVal = tan(rad);
+    int newWidth = image.width + abs((int)(image.height * tanVal));
+
+    Image skewed(newWidth, image.height);
+
+    // Initialize background with solid white
+    for (int x = 0; x < newWidth; ++x)
+    {
+        for (int y = 0; y < image.height; ++y)
+        {
+
+            for (int c = 0; c < 3; ++c)
+                skewed(x, y, c) = 255;
+        }
+    }
+
+    // Shear transformation: new_x = old_x + (y * tan(skew_angle))
+    for (int y = 0; y < image.height; ++y)
+    {
+        int shift = (int)(y * tanVal);
+        for (int x = 0; x < image.width; ++x)
+        {
+            int newX = x + shift;
+            if (newX >= 0 && newX < newWidth)
+            {
+
+                for (int c = 0; c < 3; ++c)
+                    skewed(newX, y, c) = image(x, y, c);
+            }
+        }
+    }
+    image = skewed;
+    cout << "Image Skewing applied successfully!\n";
+}
+
+void OilPainting(Image &image) // Filter 18 (Mazen - Bouns Level)
+{
+    int radius = 4;
+    int intensityLevels = 10;
+
+    cout << "Enter brush radius (1 to 10, default 4): ";
+    if (!(cin >> radius))
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        radius = 4;
+    }
+    if (radius < 1) radius = 1;
+    if (radius > 10) radius = 10;
+
+    cout << "Enter intensity levels (2 to 20, default 10): ";
+    if (!(cin >> intensityLevels))
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        intensityLevels = 10;
+    }
+    if (intensityLevels < 2) intensityLevels = 2;
+    if (intensityLevels > 20) intensityLevels = 20;
+
+    Image result(image.width, image.height);
+
+    for (int x = 0; x < image.width; ++x)
+    {
+        for (int y = 0; y < image.height; ++y)
+        {
+            int intensityCount[21] = {0};
+            int sumR[21] = {0}, sumG[21] = {0}, sumB[21] = {0};
+
+            for (int i = -radius; i <= radius; ++i)
+            {
+                for (int j = -radius; j <= radius; ++j)
+                {
+                    int nx = x + i, ny = y + j;
+                    if (nx >= 0 && nx < image.width && ny >= 0 && ny < image.height)
+                    {
+                        int r = image(nx, ny, 0);
+                        int g = image(nx, ny, 1);
+                        int b = image(nx, ny, 2);
+
+                        int curIntensity = ((r + g + b) / 3) * intensityLevels / 255;
+                        if (curIntensity >= intensityLevels)
+                            curIntensity = intensityLevels - 1;
+                        if (curIntensity < 0)
+                            curIntensity = 0;
+
+                        intensityCount[curIntensity]++;
+                        sumR[curIntensity] += r;
+                        sumG[curIntensity] += g;
+                        sumB[curIntensity] += b;
+                    }
+                }
+            }
+
+            int maxCount = 0, maxIndex = 0;
+            for (int k = 0; k < intensityLevels; ++k)
+            {
+                if (intensityCount[k] > maxCount)
+                {
+                    maxCount = intensityCount[k];
+                    maxIndex = k;
+                }
+            }
+
+            if (maxCount > 0)
+            {
+                result(x, y, 0) = sumR[maxIndex] / maxCount;
+                result(x, y, 1) = sumG[maxIndex] / maxCount;
+                result(x, y, 2) = sumB[maxIndex] / maxCount;
+            }
+            else
+            {
+                result(x, y, 0) = image(x, y, 0);
+                result(x, y, 1) = image(x, y, 1);
+                result(x, y, 2) = image(x, y, 2);
+            }
+        }
+    }
+    image = result;
+    cout << "Oil Painting filter applied successfully!\n";
 }
 
 int main()
@@ -997,7 +1170,7 @@ int main()
             isModified = true;
             break;
         case 8:
-            Blur(image);
+            Resize(image);
             isModified = true;
             break;
         case 9:
@@ -1013,7 +1186,7 @@ int main()
             isModified = true;
             break;
         case 12:
-            Resize(image);
+            Blur(image);
             isModified = true;
             break;
         case 13:
@@ -1033,13 +1206,21 @@ int main()
             isModified = true;
             break;
         case 17:
+            SkewImage(image);
+            isModified = true;
+            break;
+        case 18:
+            OilPainting(image);
+            isModified = true;
+            break;
+        case 19:
             askToSaveIfModified(image, filename, isModified);
             if (loadImageSafe(image, filename))
             {
                 isModified = false;
             }
             break;
-        case 18:
+        case 20:
             if (saveImageSafe(image, filename))
             {
                 isModified = false;
