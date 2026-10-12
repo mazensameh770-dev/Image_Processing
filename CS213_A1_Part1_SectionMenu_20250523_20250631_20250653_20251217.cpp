@@ -254,21 +254,8 @@ void InvertFilter(Image &image) // Third filter (Moaz)
     }
 }
 
-void Frame(Image &image) // Fourth filter (Aabed)
+void Frame(Image &image, int choice, int R, int G, int B) // Fourth filter (Aabed)
 {
-    cout << "Choose Frame Type:\n";
-    cout << "1) Simple Frame\n";
-    cout << "2) Fancy Frame\n";
-    cout << "Enter choice: ";
-    int choice;
-    if (!(cin >> choice))
-    {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid choice.\n";
-        return;
-    }
-
     int border = max(image.width, image.height) / 20;
     if (border < 10)
         border = 10;
@@ -277,29 +264,6 @@ void Frame(Image &image) // Fourth filter (Aabed)
 
     if (choice == 1)
     {
-        int R, G, B;
-        cout << "Enter Red value: ";
-        if (!(cin >> R))
-        {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            R = 0;
-        }
-        cout << "Enter Green value: ";
-        if (!(cin >> G))
-        {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            G = 0;
-        }
-        cout << "Enter Blue value: ";
-        if (!(cin >> B))
-        {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            B = 0;
-        }
-
         for (int x = 0; x < framed.width; x++)
         {
             for (int y = 0; y < framed.height; y++)
@@ -312,29 +276,6 @@ void Frame(Image &image) // Fourth filter (Aabed)
     }
     else if (choice == 2)
     {
-        int R, G, B;
-        cout << "Enter Red value: ";
-        if (!(cin >> R))
-        {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            R = 0;
-        }
-        cout << "Enter Green value: ";
-        if (!(cin >> G))
-        {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            G = 0;
-        }
-        cout << "Enter Blue value: ";
-        if (!(cin >> B))
-        {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            B = 0;
-        }
-
         int innerBorder = border / 4;
         if (innerBorder < 2)
             innerBorder = 2;
@@ -378,20 +319,49 @@ void Frame(Image &image) // Fourth filter (Aabed)
     cout << "Frame filter applied!\n";
 }
 
-void flipImage(Image &image) // Fifth filter (Mazen)
+void Frame(Image &image) // Fourth filter (Aabed)
 {
-    cout << "Choose Flip Direction:\n";
-    cout << "1) Horizontal Flip\n";
-    cout << "2) Vertical Flip\n";
+    cout << "Choose Frame Type:\n";
+    cout << "1) Simple Frame\n";
+    cout << "2) Fancy Frame\n";
     cout << "Enter choice: ";
     int choice;
     if (!(cin >> choice))
     {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        choice = 0;
+        cout << "Invalid choice.\n";
+        return;
     }
 
+    int R = 0, G = 0, B = 0;
+    cout << "Enter Red value: ";
+    if (!(cin >> R))
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        R = 0;
+    }
+    cout << "Enter Green value: ";
+    if (!(cin >> G))
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        G = 0;
+    }
+    cout << "Enter Blue value: ";
+    if (!(cin >> B))
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        B = 0;
+    }
+
+    Frame(image, choice, R, G, B);
+}
+
+void flipImage(Image &image, int choice) // Fifth filter (Mazen)
+{
     if (choice == 1) // Horizontal Flip <بالعرض>
     {
         for (int i = 0; i < image.width / 2; ++i)
@@ -423,12 +393,25 @@ void flipImage(Image &image) // Fifth filter (Mazen)
         cout << "Invalid flip option.\n";
     }
 }
-void rotateImage(Image &image) // sixth filter (Marwan)
-{
-    int choice;
-    cout << "Enter rotation angle (90, 180, 270): ";
-    cin >> choice;
 
+void flipImage(Image &image) // Fifth filter (Mazen)
+{
+    cout << "Choose Flip Direction:\n";
+    cout << "1) Horizontal Flip\n";
+    cout << "2) Vertical Flip\n";
+    cout << "Enter choice: ";
+    int choice;
+    if (!(cin >> choice))
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        choice = 0;
+    }
+    flipImage(image, choice);
+}
+
+void rotateImage(Image &image, int choice) // sixth filter (Marwan)
+{
     int old_width = image.width;
     int old_height = image.height;
 
@@ -500,19 +483,17 @@ void rotateImage(Image &image) // sixth filter (Marwan)
         cout << "Invalid angle!" << endl;
     }
 }
-void DarkenLightenImage(Image &image) // Seventh Filter (Moaz)
+
+void rotateImage(Image &image) // sixth filter (Marwan)
 {
-    cout << "Choose the percentage of Brightness from -100 to 100: ";
+    int choice;
+    cout << "Enter rotation angle (90, 180, 270): ";
+    cin >> choice;
+    rotateImage(image, choice);
+}
 
-    float percentage; // Percentage of the brightness
-    if (!(cin >> percentage))
-    {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid percentage!\n";
-        return;
-    }
-
+void DarkenLightenImage(Image &image, float percentage) // Seventh Filter (Moaz)
+{
     if (percentage > 100 || percentage < -100)
     {
         cout << "Invalid percentage!";
@@ -552,18 +533,23 @@ void DarkenLightenImage(Image &image) // Seventh Filter (Moaz)
     }
 }
 
-void Resize(Image &image) // Eighth filter (Aabed)
+void DarkenLightenImage(Image &image) // Seventh Filter (Moaz)
 {
-    int newW, newH;
-    cout << "Enter new width and height: ";
-    if (!(cin >> newW >> newH))
+    cout << "Choose the percentage of Brightness from -100 to 100: ";
+
+    float percentage; // Percentage of the brightness
+    if (!(cin >> percentage))
     {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid dimensions!\n";
+        cout << "Invalid percentage!\n";
         return;
     }
+    DarkenLightenImage(image, percentage);
+}
 
+void Resize(Image &image, int newW, int newH) // Eighth filter (Aabed)
+{
     if (newW <= 0 || newH <= 0)
     {
         cout << "Invalid dimensions!\n";
@@ -599,18 +585,22 @@ void Resize(Image &image) // Eighth filter (Aabed)
     cout << "Resize filter applied!\n";
 }
 
-void MergeImage(Image &image) // Ninth filter (Mazen)
+void Resize(Image &image) // Eighth filter (Aabed)
 {
-    string filename;
-    cout << "Enter the filename of the image to merge: ";
-    if (!(cin >> filename))
+    int newW, newH;
+    cout << "Enter new width and height: ";
+    if (!(cin >> newW >> newH))
     {
-        cout << "Invalid filename!\n";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid dimensions!\n";
         return;
     }
+    Resize(image, newW, newH);
+}
 
+void MergeImage(Image &image, const string &filename, int sizeChoice) // Ninth filter (Mazen)
+{
     try
     {
         Image secondImage(filename);
@@ -631,18 +621,7 @@ void MergeImage(Image &image) // Ninth filter (Mazen)
         }
         else // if the images have different dimensions <مش نفس الطول>
         {
-            cout << "\nImages have different sizes! Choose an option:\n";
-            cout << "1) Resize both to maximum width & height and merge\n";
-            cout << "2) Merge only the common (overlapping) area\n";
-            cout << "Enter choice: ";
-            int choice;
-            if (!(cin >> choice))
-            {
-                cin.clear();
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                choice = 0;
-            }
-
+            int choice = sizeChoice;
             if (choice == 1)
             {
                 int maxW = max(image.width, secondImage.width);
@@ -702,6 +681,33 @@ void MergeImage(Image &image) // Ninth filter (Mazen)
         cout << "Failed to open or merge image file.\n";
     }
 }
+
+void MergeImage(Image &image) // Ninth filter (Mazen)
+{
+    string filename;
+    cout << "Enter the filename of the image to merge: ";
+    if (!(cin >> filename))
+    {
+        cout << "Invalid filename!\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
+
+    int sizeChoice = 1;
+    cout << "\nIf sizes differ:\n";
+    cout << "1) Resize both to maximum width & height and merge\n";
+    cout << "2) Merge only the common (overlapping) area\n";
+    cout << "Enter choice: ";
+    if (!(cin >> sizeChoice))
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        sizeChoice = 1;
+    }
+    MergeImage(image, filename, sizeChoice);
+}
+
 void DetectEdges(Image &image) // tenth filter (Marwan)
 {
     int width = image.width;
@@ -756,32 +762,11 @@ void DetectEdges(Image &image) // tenth filter (Marwan)
 
     image = edgeImage;
 }
-void CropImage(Image &image) // Eleventh Filter (Moaz)
+void CropImage(Image &image, int x, int y, int width, int height) // Eleventh Filter (Moaz)
 {
-    int x, y;          // coordinates of the starting point
-    int width, height; // the dimension of the cropped image
-
-    cout << "Enter the starting coordinates of the crop (x,y): ";
-    if (!(cin >> x >> y))
-    {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid coordinates!\n";
-        return;
-    }
-
     if (x < 0 || y < 0 || x >= image.width || y >= image.height) // validates that the coordinates isn't negative and in the image's dimension
     {
         cout << "Start point outside image.\n";
-        return;
-    }
-
-    cout << "Enter the dimensions of the cropped image (width & height)";
-    if (!(cin >> width >> height))
-    {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid dimensions!\n";
         return;
     }
 
@@ -812,6 +797,35 @@ void CropImage(Image &image) // Eleventh Filter (Moaz)
         }
     }
 
+    image = croppedImage;
+}
+
+void CropImage(Image &image) // Eleventh Filter (Moaz)
+{
+    int x, y;          // coordinates of the starting point
+    int width, height; // the dimension of the cropped image
+
+    cout << "Enter the starting coordinates of the crop (x,y): ";
+    if (!(cin >> x >> y))
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid coordinates!\n";
+        return;
+    }
+
+    cout << "Enter the dimensions of the cropped image (width & height)";
+    if (!(cin >> width >> height))
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid dimensions!\n";
+        return;
+    }
+
+    Image original = image;
+    CropImage(image, x, y, width, height);
+
     int choice;
     cout << "1) Save\n";
     cout << "2) Save as a copy\n";
@@ -822,12 +836,7 @@ void CropImage(Image &image) // Eleventh Filter (Moaz)
         choice = 0;
     }
 
-    if (choice == 1)
-    {
-        image = croppedImage;
-        return;
-    }
-    else if (choice == 2)
+    if (choice == 2)
     {
         string filename;
         cout << "Enter filename to save: ";
@@ -836,16 +845,16 @@ void CropImage(Image &image) // Eleventh Filter (Moaz)
             cout << "Invalid filename!\n";
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            image = original;
             return;
         }
-
-        croppedImage.saveImage(filename);
-        return;
+        image.saveImage(filename);
+        image = original;
     }
-    else
+    else if (choice != 1)
     {
         cout << "Invalid choice, returning original image unchanged.\n";
-        return;
+        image = original;
     }
 }
 
@@ -1017,16 +1026,8 @@ void Infrared(Image &image) // Sixteenth filter (Aabed)
     }
 }
 
-void SkewImage(Image &image) // Filter 17 (Mazen - Bouns Level)
+void SkewImage(Image &image, double angleDegree) // Filter 17 (Mazen - Bouns Level)
 {
-    double angleDegree;
-    cout << "Enter skew angle in degrees (e.g., 20 or 30): ";
-    if (!(cin >> angleDegree))
-    {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        return;
-    }
     double rad = angleDegree * 3.14159265358979323846 / 180.0;
     double tanVal = tan(rad);
     int newWidth = image.width + abs((int)(image.height * tanVal));
@@ -1063,28 +1064,23 @@ void SkewImage(Image &image) // Filter 17 (Mazen - Bouns Level)
     cout << "Image Skewing applied successfully!\n";
 }
 
-void OilPainting(Image &image) // Filter 18 (Mazen - Bouns Level)
+void SkewImage(Image &image) // Filter 17 (Mazen - Bouns Level)
 {
-    int radius = 4;
-    int intensityLevels = 10;
-
-    cout << "Enter brush radius (1 to 10, default 4): ";
-    if (!(cin >> radius))
+    double angleDegree;
+    cout << "Enter skew angle in degrees (e.g., 20 or 30): ";
+    if (!(cin >> angleDegree))
     {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        radius = 4;
+        return;
     }
+    SkewImage(image, angleDegree);
+}
+
+void OilPainting(Image &image, int radius, int intensityLevels) // Filter 18 (Mazen - Bouns Level)
+{
     if (radius < 1) radius = 1;
     if (radius > 10) radius = 10;
-
-    cout << "Enter intensity levels (2 to 20, default 10): ";
-    if (!(cin >> intensityLevels))
-    {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        intensityLevels = 10;
-    }
     if (intensityLevels < 2) intensityLevels = 2;
     if (intensityLevels > 20) intensityLevels = 20;
 
@@ -1150,6 +1146,29 @@ void OilPainting(Image &image) // Filter 18 (Mazen - Bouns Level)
     cout << "Oil Painting filter applied successfully!\n";
 }
 
+void OilPainting(Image &image) // Filter 18 (Mazen - Bouns Level)
+{
+    int radius = 4;
+    int intensityLevels = 10;
+
+    cout << "Enter brush radius (1 to 10, default 4): ";
+    if (!(cin >> radius))
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        radius = 4;
+    }
+
+    cout << "Enter intensity levels (2 to 20, default 10): ";
+    if (!(cin >> intensityLevels))
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        intensityLevels = 10;
+    }
+    OilPainting(image, radius, intensityLevels);
+}
+
 void Sepia(Image &image)
 {
     for (int y = 0; y < image.height; ++y)
@@ -1172,18 +1191,8 @@ void Sepia(Image &image)
     }
 }
 
-void Contrast(Image &image)
+void Contrast(Image &image, double factor)
 {
-    double factor;
-    cout << "Enter the contrast factor, 1 = no change (" << 0.0 << " to " << 2.0 << "): ";
-    while (!(cin >> factor) || factor < 0.0 || factor > 2.0)
-    {
-        cout << "Invalid input! Enter a value from " << 0.0 << " to " << 2.0 << ": ";
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-
     for (int y = 0; y < image.height; ++y)
     {
         for (int x = 0; x < image.width; ++x)
@@ -1198,18 +1207,22 @@ void Contrast(Image &image)
     }
 }
 
-void Gamma(Image &image)
+void Contrast(Image &image)
 {
-    double gamma;
-    cout << "Enter the gamma value, >1 brightens, <1 darkens, 1 = no change (" << 0.2 << " to " << 5.0 << "): ";
-    while (!(cin >> gamma) || gamma < 0.2 || gamma > 5.0)
+    double factor;
+    cout << "Enter the contrast factor, 1 = no change (" << 0.0 << " to " << 2.0 << "): ";
+    while (!(cin >> factor) || factor < 0.0 || factor > 2.0)
     {
-        cout << "Invalid input! Enter a value from " << 0.2 << " to " << 5.0 << ": ";
+        cout << "Invalid input! Enter a value from " << 0.0 << " to " << 2.0 << ": ";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    Contrast(image, factor);
+}
 
+void Gamma(Image &image, double gamma)
+{
     // same input always gives same output, so build a lookup table once
     unsigned char lut[256];
     for (int i = 0; i < 256; ++i)
@@ -1230,6 +1243,38 @@ void Gamma(Image &image)
     }
 }
 
+void Gamma(Image &image)
+{
+    double gamma;
+    cout << "Enter the gamma value, >1 brightens, <1 darkens, 1 = no change (" << 0.2 << " to " << 5.0 << "): ";
+    while (!(cin >> gamma) || gamma < 0.2 || gamma > 5.0)
+    {
+        cout << "Invalid input! Enter a value from " << 0.2 << " to " << 5.0 << ": ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    Gamma(image, gamma);
+}
+
+void Saturation(Image &image, double s)
+{
+    for (int y = 0; y < image.height; ++y)
+    {
+        for (int x = 0; x < image.width; ++x)
+        {
+            double gray = 0.299 * image(x, y, 0) + 0.587 * image(x, y, 1) + 0.114 * image(x, y, 2);
+
+            for (int c = 0; c < 3; ++c)
+            {
+                int v = (int)(gray + (image(x, y, c) - gray) * s);
+                v = max(0, min(255, v));
+                image(x, y, c) = (unsigned char)v;
+            }
+        }
+    }
+}
+
 void Saturation(Image &image)
 {
     double s;
@@ -1241,17 +1286,19 @@ void Saturation(Image &image)
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    Saturation(image, s);
+}
 
+void Posterize(Image &image, int levels)
+{
     for (int y = 0; y < image.height; ++y)
     {
         for (int x = 0; x < image.width; ++x)
         {
-            double gray = 0.299 * image(x, y, 0) + 0.587 * image(x, y, 1) + 0.114 * image(x, y, 2);
-
             for (int c = 0; c < 3; ++c)
             {
-                int v = (int)(gray + (image(x, y, c) - gray) * s);
-                v = max(0, min(255, v));
+                int bucket = image(x, y, c) * levels / 256;  // 0 .. levels-1
+                int v = bucket * 255 / (levels - 1);         // top bucket becomes exactly 255
                 image(x, y, c) = (unsigned char)v;
             }
         }
@@ -1269,19 +1316,7 @@ void Posterize(Image &image)
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
-
-    for (int y = 0; y < image.height; ++y)
-    {
-        for (int x = 0; x < image.width; ++x)
-        {
-            for (int c = 0; c < 3; ++c)
-            {
-                int bucket = image(x, y, c) * levels / 256;  // 0 .. levels-1
-                int v = bucket * 255 / (levels - 1);         // top bucket becomes exactly 255
-                image(x, y, c) = (unsigned char)v;
-            }
-        }
-    }
+    Posterize(image, levels);
 }
 
 void Solarize(Image &image)
@@ -1301,18 +1336,8 @@ void Solarize(Image &image)
     }
 }
 
-void WarmCoolTint(Image &image)
+void WarmCoolTint(Image &image, int choice)
 {
-    cout << "1) Warm tint\n2) Cool tint\n";
-    int choice;
-    cout << "Enter your choice (" << 1 << " to " << 2 << "): ";
-    while (!(cin >> choice) || choice < 1 || choice > 2)
-    {
-        cout << "Invalid input! Enter a value from " << 1 << " to " << 2 << ": ";
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
     bool warm = (choice == 1);
 
     double rMul = warm ? 1.2 : 0.85;
@@ -1328,6 +1353,43 @@ void WarmCoolTint(Image &image)
             image(x, y, 0) = (unsigned char)min(255, newR);
             // green stays the same
             image(x, y, 2) = (unsigned char)min(255, newB);
+        }
+    }
+}
+
+void WarmCoolTint(Image &image)
+{
+    cout << "1) Warm tint\n2) Cool tint\n";
+    int choice;
+    cout << "Enter your choice (" << 1 << " to " << 2 << "): ";
+    while (!(cin >> choice) || choice < 1 || choice > 2)
+    {
+        cout << "Invalid input! Enter a value from " << 1 << " to " << 2 << ": ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    WarmCoolTint(image, choice);
+}
+
+void Duotone(Image &image, int darkR, int darkG, int darkB, int lightR, int lightG, int lightB)
+{
+    int dark[3] = {darkR, darkG, darkB};
+    int light[3] = {lightR, lightG, lightB};
+
+    for (int y = 0; y < image.height; ++y)
+    {
+        for (int x = 0; x < image.width; ++x)
+        {
+            double gray = 0.299 * image(x, y, 0) + 0.587 * image(x, y, 1) + 0.114 * image(x, y, 2);
+            double t = gray / 255.0; // 0 = dark color, 1 = light color
+
+            for (int c = 0; c < 3; ++c)
+            {
+                int v = (int)(dark[c] * (1.0 - t) + light[c] * t);
+                v = max(0, min(255, v));
+                image(x, y, c) = (unsigned char)v;
+            }
         }
     }
 }
@@ -1352,36 +1414,11 @@ void Duotone(Image &image)
         }
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
-
-    for (int y = 0; y < image.height; ++y)
-    {
-        for (int x = 0; x < image.width; ++x)
-        {
-            double gray = 0.299 * image(x, y, 0) + 0.587 * image(x, y, 1) + 0.114 * image(x, y, 2);
-            double t = gray / 255.0; // 0 = dark color, 1 = light color
-
-            for (int c = 0; c < 3; ++c)
-            {
-                int v = (int)(dark[c] * (1.0 - t) + light[c] * t);
-                v = max(0, min(255, v));
-                image(x, y, c) = (unsigned char)v;
-            }
-        }
-    }
+    Duotone(image, dark[0], dark[1], dark[2], light[0], light[1], light[2]);
 }
 
-void SelectiveColor(Image &image)
+void SelectiveColor(Image &image, int margin)
 {
-    int margin;
-    cout << "Enter how much stronger red must be than green and blue to be kept (" << 0 << " to " << 100 << "): ";
-    while (!(cin >> margin) || margin < 0 || margin > 100)
-    {
-        cout << "Invalid input! Enter a value from " << 0 << " to " << 100 << ": ";
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-
     for (int y = 0; y < image.height; ++y)
     {
         for (int x = 0; x < image.width; ++x)
@@ -1398,6 +1435,41 @@ void SelectiveColor(Image &image)
                 image(x, y, 1) = (unsigned char)gray;
                 image(x, y, 2) = (unsigned char)gray;
             }
+        }
+    }
+}
+
+void SelectiveColor(Image &image)
+{
+    int margin;
+    cout << "Enter how much stronger red must be than green and blue to be kept (" << 0 << " to " << 100 << "): ";
+    while (!(cin >> margin) || margin < 0 || margin > 100)
+    {
+        cout << "Invalid input! Enter a value from " << 0 << " to " << 100 << ": ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    SelectiveColor(image, margin);
+}
+
+void NightVision(Image &image, double boost, int noiseAmount)
+{
+    srand((unsigned)time(0));
+
+    for (int y = 0; y < image.height; ++y)
+    {
+        for (int x = 0; x < image.width; ++x)
+        {
+            double gray = 0.299 * image(x, y, 0) + 0.587 * image(x, y, 1) + 0.114 * image(x, y, 2);
+            int noise = rand() % (2 * noiseAmount + 1) - noiseAmount;
+
+            int g = (int)(gray * boost) + noise;
+            g = max(0, min(255, g));
+
+            image(x, y, 0) = 0;
+            image(x, y, 1) = (unsigned char)g;
+            image(x, y, 2) = 0;
         }
     }
 }
@@ -1422,23 +1494,7 @@ void NightVision(Image &image)
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    srand((unsigned)time(0));
-
-    for (int y = 0; y < image.height; ++y)
-    {
-        for (int x = 0; x < image.width; ++x)
-        {
-            double gray = 0.299 * image(x, y, 0) + 0.587 * image(x, y, 1) + 0.114 * image(x, y, 2);
-            int noise = rand() % (2 * noiseAmount + 1) - noiseAmount;
-
-            int g = (int)(gray * boost) + noise;
-            g = max(0, min(255, g));
-
-            image(x, y, 0) = 0;
-            image(x, y, 1) = (unsigned char)g;
-            image(x, y, 2) = 0;
-        }
-    }
+    NightVision(image, boost, noiseAmount);
 }
 
 void HeatMap(Image &image)
@@ -1471,17 +1527,8 @@ void HeatMap(Image &image)
     }
 }
 
-void Noise(Image &image)
+void Noise(Image &image, int amount)
 {
-    int amount;
-    cout << "Enter the maximum brightness change (+/-) (" << 0 << " to " << 100 << "): ";
-    while (!(cin >> amount) || amount < 0 || amount > 100)
-    {
-        cout << "Invalid input! Enter a value from " << 0 << " to " << 100 << ": ";
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
     srand((unsigned)time(0));
 
     for (int y = 0; y < image.height; ++y)
@@ -1501,17 +1548,22 @@ void Noise(Image &image)
     }
 }
 
-void Vignette(Image &image)
+void Noise(Image &image)
 {
-    double percent;
-    cout << "Enter the vignette strength in percent, 0 = no effect (" << 0.0 << " to " << 100.0 << "): ";
-    while (!(cin >> percent) || percent < 0.0 || percent > 100.0)
+    int amount;
+    cout << "Enter the maximum brightness change (+/-) (" << 0 << " to " << 100 << "): ";
+    while (!(cin >> amount) || amount < 0 || amount > 100)
     {
-        cout << "Invalid input! Enter a value from " << 0.0 << " to " << 100.0 << ": ";
+        cout << "Invalid input! Enter a value from " << 0 << " to " << 100 << ": ";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    Noise(image, amount);
+}
+
+void Vignette(Image &image, double percent)
+{
     double strength = percent / 100.0;
 
     double cx = (image.width - 1) / 2.0;
@@ -1535,19 +1587,22 @@ void Vignette(Image &image)
     }
 }
 
-void Pixelate(Image &image)
+void Vignette(Image &image)
 {
-    int maxBlock = min(50, min(image.width, image.height));
-    int block;
-    cout << "Enter the block size in pixels, 1 = no change (" << 1 << " to " << maxBlock << "): ";
-    while (!(cin >> block) || block < 1 || block > maxBlock)
+    double percent;
+    cout << "Enter the vignette strength in percent, 0 = no effect (" << 0.0 << " to " << 100.0 << "): ";
+    while (!(cin >> percent) || percent < 0.0 || percent > 100.0)
     {
-        cout << "Invalid input! Enter a value from " << 1 << " to " << maxBlock << ": ";
+        cout << "Invalid input! Enter a value from " << 0.0 << " to " << 100.0 << ": ";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    Vignette(image, percent);
+}
 
+void Pixelate(Image &image, int block)
+{
     // outer loops jump by the block size
     for (int by = 0; by < image.height; by += block)
     {
@@ -1578,6 +1633,21 @@ void Pixelate(Image &image)
             }
         }
     }
+}
+
+void Pixelate(Image &image)
+{
+    int maxBlock = min(50, min(image.width, image.height));
+    int block;
+    cout << "Enter the block size in pixels, 1 = no change (" << 1 << " to " << maxBlock << "): ";
+    while (!(cin >> block) || block < 1 || block > maxBlock)
+    {
+        cout << "Invalid input! Enter a value from " << 1 << " to " << maxBlock << ": ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    Pixelate(image, block);
 }
 
 void HistogramEqualization(Image &image)
@@ -1718,18 +1788,8 @@ void Emboss(Image &image)
     }
 }
 
-void MotionBlur(Image &image)
+void MotionBlur(Image &image, int n)
 {
-    int maxLen = min(100, image.width);
-    int n;
-    cout << "Enter the blur length in pixels, 1 = no change (" << 1 << " to " << maxLen << "): ";
-    while (!(cin >> n) || n < 1 || n > maxLen)
-    {
-        cout << "Invalid input! Enter a value from " << 1 << " to " << maxLen << ": ";
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
     int half = n / 2;
 
     Image result(image.width, image.height);
@@ -1754,18 +1814,23 @@ void MotionBlur(Image &image)
     image = result;
 }
 
-void MedianFilter(Image &image)
+void MotionBlur(Image &image)
 {
-    int radius;
-    cout << "Enter the radius (1 to 5, 1 = 3x3 window): ";
-    while (!(cin >> radius) || radius < 1 || radius > 5)
+    int maxLen = min(100, image.width);
+    int n;
+    cout << "Enter the blur length in pixels, 1 = no change (" << 1 << " to " << maxLen << "): ";
+    while (!(cin >> n) || n < 1 || n > maxLen)
     {
-        cout << "Invalid input! Enter a value from 1 to 5: ";
+        cout << "Invalid input! Enter a value from " << 1 << " to " << maxLen << ": ";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    MotionBlur(image, n);
+}
 
+void MedianFilter(Image &image, int radius)
+{
     Image result(image.width, image.height);
     vector<int> vals;
     vals.reserve((2 * radius + 1) * (2 * radius + 1));
@@ -1794,18 +1859,23 @@ void MedianFilter(Image &image)
     image = result;
 }
 
-void PencilSketch(Image &image)
+void MedianFilter(Image &image)
 {
-    int w = image.width, h = image.height;
-    int r;
-    cout << "Enter the blur radius (" << 1 << " to " << 30 << "): ";
-    while (!(cin >> r) || r < 1 || r > 30)
+    int radius;
+    cout << "Enter the radius (1 to 5, 1 = 3x3 window): ";
+    while (!(cin >> radius) || radius < 1 || radius > 5)
     {
-        cout << "Invalid input! Enter a value from " << 1 << " to " << 30 << ": ";
+        cout << "Invalid input! Enter a value from 1 to 5: ";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    MedianFilter(image, radius);
+}
+
+void PencilSketch(Image &image, int r)
+{
+    int w = image.width, h = image.height;
 
     vector<int> gray(w * h), inv(w * h), tmp(w * h);
 
@@ -1865,27 +1935,23 @@ void PencilSketch(Image &image)
     }
 }
 
-void Cartoon(Image &image)
+void PencilSketch(Image &image)
+{
+    int r;
+    cout << "Enter the blur radius (" << 1 << " to " << 30 << "): ";
+    while (!(cin >> r) || r < 1 || r > 30)
+    {
+        cout << "Invalid input! Enter a value from " << 1 << " to " << 30 << ": ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    PencilSketch(image, r);
+}
+
+void Cartoon(Image &image, int levels, int edgeThreshold)
 {
     int w = image.width, h = image.height;
-    int levels;
-    cout << "Enter the number of color levels (" << 2 << " to " << 16 << "): ";
-    while (!(cin >> levels) || levels < 2 || levels > 16)
-    {
-        cout << "Invalid input! Enter a value from " << 2 << " to " << 16 << ": ";
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    int edgeThreshold;
-    cout << "Enter the edge threshold, lower = more outlines (" << 0 << " to " << 500 << "): ";
-    while (!(cin >> edgeThreshold) || edgeThreshold < 0 || edgeThreshold > 500)
-    {
-        cout << "Invalid input! Enter a value from " << 0 << " to " << 500 << ": ";
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
     // gray copy of the ORIGINAL image
     vector<int> gray(w * h);
@@ -1936,36 +2002,32 @@ void Cartoon(Image &image)
     }
 }
 
-void Bloom(Image &image)
+void Cartoon(Image &image)
+{
+    int levels;
+    cout << "Enter the number of color levels (" << 2 << " to " << 16 << "): ";
+    while (!(cin >> levels) || levels < 2 || levels > 16)
+    {
+        cout << "Invalid input! Enter a value from " << 2 << " to " << 16 << ": ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    int edgeThreshold;
+    cout << "Enter the edge threshold, lower = more outlines (" << 0 << " to " << 500 << "): ";
+    while (!(cin >> edgeThreshold) || edgeThreshold < 0 || edgeThreshold > 500)
+    {
+        cout << "Invalid input! Enter a value from " << 0 << " to " << 500 << ": ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    Cartoon(image, levels, edgeThreshold);
+}
+
+void Bloom(Image &image, int threshold, int r, double strength)
 {
     int w = image.width, h = image.height;
-    int threshold;
-    cout << "Enter the brightness threshold, only brighter pixels glow (" << 0 << " to " << 255 << "): ";
-    while (!(cin >> threshold) || threshold < 0 || threshold > 255)
-    {
-        cout << "Invalid input! Enter a value from " << 0 << " to " << 255 << ": ";
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    int r;
-    cout << "Enter the glow radius (" << 1 << " to " << 50 << "): ";
-    while (!(cin >> r) || r < 1 || r > 50)
-    {
-        cout << "Invalid input! Enter a value from " << 1 << " to " << 50 << ": ";
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    double strength;
-    cout << "Enter the glow strength (" << 0.0 << " to " << 2.0 << "): ";
-    while (!(cin >> strength) || strength < 0.0 || strength > 2.0)
-    {
-        cout << "Invalid input! Enter a value from " << 0.0 << " to " << 2.0 << ": ";
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
     vector<int> layer(w * h * 3, 0), tmp(w * h * 3, 0);
 
@@ -2032,6 +2094,38 @@ void Bloom(Image &image)
     }
 }
 
+void Bloom(Image &image)
+{
+    int threshold;
+    cout << "Enter the brightness threshold, only brighter pixels glow (" << 0 << " to " << 255 << "): ";
+    while (!(cin >> threshold) || threshold < 0 || threshold > 255)
+    {
+        cout << "Invalid input! Enter a value from " << 0 << " to " << 255 << ": ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    int r;
+    cout << "Enter the glow radius (" << 1 << " to " << 50 << "): ";
+    while (!(cin >> r) || r < 1 || r > 50)
+    {
+        cout << "Invalid input! Enter a value from " << 1 << " to " << 50 << ": ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    double strength;
+    cout << "Enter the glow strength (" << 0.0 << " to " << 2.0 << "): ";
+    while (!(cin >> strength) || strength < 0.0 || strength > 2.0)
+    {
+        cout << "Invalid input! Enter a value from " << 0.0 << " to " << 2.0 << ": ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    Bloom(image, threshold, r, strength);
+}
+
 void MirrorKaleidoscope(Image &image)
 {
     // step 1: copy the left half onto the right half (flipped)
@@ -2059,9 +2153,30 @@ void MirrorKaleidoscope(Image &image)
     }
 }
 
-void Wave(Image &image)
+void Wave(Image &image, double amplitude, double wavelength)
 {
     const double PI = 3.14159265358979323846;
+
+    Image result(image.width, image.height);
+
+    for (int y = 0; y < image.height; ++y)
+    {
+        for (int x = 0; x < image.width; ++x)
+        {
+            int srcX = x + (int)(amplitude * sin(2.0 * PI * y / wavelength));
+            srcX = min(max(srcX, 0), image.width - 1);
+
+            for (int c = 0; c < 3; ++c)
+            {
+                result(x, y, c) = image(srcX, y, c);
+            }
+        }
+    }
+    image = result;
+}
+
+void Wave(Image &image)
+{
     double maxAmp = image.width / 4.0;
     double amplitude;
     cout << "Enter the wave amplitude in pixels (" << 0.0 << " to " << maxAmp << "): ";
@@ -2082,36 +2197,11 @@ void Wave(Image &image)
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
-
-    Image result(image.width, image.height);
-
-    for (int y = 0; y < image.height; ++y)
-    {
-        for (int x = 0; x < image.width; ++x)
-        {
-            int srcX = x + (int)(amplitude * sin(2.0 * PI * y / wavelength));
-            srcX = min(max(srcX, 0), image.width - 1);
-
-            for (int c = 0; c < 3; ++c)
-            {
-                result(x, y, c) = image(srcX, y, c);
-            }
-        }
-    }
-    image = result;
+    Wave(image, amplitude, wavelength);
 }
 
-void Swirl(Image &image)
+void Swirl(Image &image, double strength)
 {
-    double strength;
-    cout << "Enter the swirl strength, negative = opposite direction (" << -10.0 << " to " << 10.0 << "): ";
-    while (!(cin >> strength) || strength < -10.0 || strength > 10.0)
-    {
-        cout << "Invalid input! Enter a value from " << -10.0 << " to " << 10.0 << ": ";
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
     double cx = (image.width - 1) / 2.0;
     double cy = (image.height - 1) / 2.0;
     double radius = min(image.width, image.height) / 2.0;
@@ -2144,17 +2234,22 @@ void Swirl(Image &image)
     image = result;
 }
 
-void Fisheye(Image &image)
+void Swirl(Image &image)
 {
-    double p;
-    cout << "Enter the power, >1 bulges, <1 pinches, 1 = no change (" << 0.5 << " to " << 3.0 << "): ";
-    while (!(cin >> p) || p < 0.5 || p > 3.0)
+    double strength;
+    cout << "Enter the swirl strength, negative = opposite direction (" << -10.0 << " to " << 10.0 << "): ";
+    while (!(cin >> strength) || strength < -10.0 || strength > 10.0)
     {
-        cout << "Invalid input! Enter a value from " << 0.5 << " to " << 3.0 << ": ";
+        cout << "Invalid input! Enter a value from " << -10.0 << " to " << 10.0 << ": ";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    Swirl(image, strength);
+}
+
+void Fisheye(Image &image, double p)
+{
     double cx = (image.width - 1) / 2.0;
     double cy = (image.height - 1) / 2.0;
     if (cx == 0 || cy == 0) return;
@@ -2188,28 +2283,23 @@ void Fisheye(Image &image)
     image = result;
 }
 
-void RotateArbitrary(Image &image)
+void Fisheye(Image &image)
+{
+    double p;
+    cout << "Enter the power, >1 bulges, <1 pinches, 1 = no change (" << 0.5 << " to " << 3.0 << "): ";
+    while (!(cin >> p) || p < 0.5 || p > 3.0)
+    {
+        cout << "Invalid input! Enter a value from " << 0.5 << " to " << 3.0 << ": ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    Fisheye(image, p);
+}
+
+void RotateArbitrary(Image &image, double degrees, int fillChoice)
 {
     const double PI = 3.14159265358979323846;
-    double degrees;
-    cout << "Enter the clockwise rotation angle in degrees (" << -360.0 << " to " << 360.0 << "): ";
-    while (!(cin >> degrees) || degrees < -360.0 || degrees > 360.0)
-    {
-        cout << "Invalid input! Enter a value from " << -360.0 << " to " << 360.0 << ": ";
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cout << "Empty corners color:\n1) Black\n2) White\n";
-    int fillChoice;
-    cout << "Enter your choice (" << 1 << " to " << 2 << "): ";
-    while (!(cin >> fillChoice) || fillChoice < 1 || fillChoice > 2)
-    {
-        cout << "Invalid input! Enter a value from " << 1 << " to " << 2 << ": ";
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
     int fill = (fillChoice == 1) ? 0 : 255;
 
     double a = degrees * PI / 180.0;
@@ -2244,18 +2334,32 @@ void RotateArbitrary(Image &image)
     image = result;
 }
 
-void RGBShift(Image &image)
+void RotateArbitrary(Image &image)
 {
-    int offset;
-    cout << "Enter the horizontal shift in pixels, negative = opposite direction (" << -50 << " to " << 50 << "): ";
-    while (!(cin >> offset) || offset < -50 || offset > 50)
+    double degrees;
+    cout << "Enter the clockwise rotation angle in degrees (" << -360.0 << " to " << 360.0 << "): ";
+    while (!(cin >> degrees) || degrees < -360.0 || degrees > 360.0)
     {
-        cout << "Invalid input! Enter a value from " << -50 << " to " << 50 << ": ";
+        cout << "Invalid input! Enter a value from " << -360.0 << " to " << 360.0 << ": ";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cout << "Empty corners color:\n1) Black\n2) White\n";
+    int fillChoice;
+    cout << "Enter your choice (" << 1 << " to " << 2 << "): ";
+    while (!(cin >> fillChoice) || fillChoice < 1 || fillChoice > 2)
+    {
+        cout << "Invalid input! Enter a value from " << 1 << " to " << 2 << ": ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    RotateArbitrary(image, degrees, fillChoice);
+}
 
+void RGBShift(Image &image, int offset)
+{
     Image result(image.width, image.height);
 
     for (int y = 0; y < image.height; ++y)
@@ -2274,35 +2378,32 @@ void RGBShift(Image &image)
     image = result;
 }
 
-void ChromaKey(Image &image)
+void RGBShift(Image &image)
 {
-    int margin;
-    cout << "Enter how much greener than red and blue a pixel must be to be replaced (0 to 100): ";
-    while (!(cin >> margin) || margin < 0 || margin > 100)
+    int offset;
+    cout << "Enter the horizontal shift in pixels, negative = opposite direction (" << -50 << " to " << 50 << "): ";
+    while (!(cin >> offset) || offset < -50 || offset > 50)
     {
-        cout << "Invalid input! Enter a value from 0 to 100: ";
+        cout << "Invalid input! Enter a value from " << -50 << " to " << 50 << ": ";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    RGBShift(image, offset);
+}
 
+void ChromaKey(Image &image, int margin, const string &name)
+{
     Image bg;
-    string name;
-    cout << "Enter the background image filename: ";
-    while (true)
+    try
     {
-        getline(cin, name);
-        try
-        {
-            bg.loadNewImage(name);
-            break;
-        }
-        catch (const exception &)
-        {
-            cout << "Could not load that image! Enter a valid filename (.png .jpg .bmp .tga): ";
-        }
+        bg.loadNewImage(name);
     }
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    catch (const exception &)
+    {
+        cout << "Could not load that image!\n";
+        return;
+    }
 
     int replaced = 0;
     for (int y = 0; y < image.height; ++y)
@@ -2330,6 +2431,39 @@ void ChromaKey(Image &image)
         cout << replaced << " pixels were replaced.\n";
 }
 
+void ChromaKey(Image &image)
+{
+    int margin;
+    cout << "Enter how much greener than red and blue a pixel must be to be replaced (0 to 100): ";
+    while (!(cin >> margin) || margin < 0 || margin > 100)
+    {
+        cout << "Invalid input! Enter a value from 0 to 100: ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    string name;
+    cout << "Enter the background image filename: ";
+    while (true)
+    {
+        getline(cin, name);
+        try
+        {
+            Image test;
+            test.loadNewImage(name);
+            break;
+        }
+        catch (const exception &)
+        {
+            cout << "Could not load that image! Enter a valid filename (.png .jpg .bmp .tga): ";
+        }
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    ChromaKey(image, margin, name);
+}
+
+#ifndef CS213_FILTERS_LIB
 int main()
 {
     Image image;
@@ -2565,3 +2699,5 @@ int main()
 
     return 0;
 }
+
+#endif
