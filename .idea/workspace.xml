@@ -18,8 +18,6 @@
   <component name="ChangeListManager">
     <list default="true" id="7452eaf3-0dc1-4b68-b5d5-fef70e5cda26" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CS213_A1_Part1_SectionMenu_20250523_20250631_20250653_20251217.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/CS213_A1_Part1_SectionMenu_20250523_20250631_20250653_20251217.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/infrared_image.jpg" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -69,7 +67,7 @@
     &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
   }
 }</component>
-  <component name="RunManager" selected="C/C++ File.CS213_A1_Part1_SectionMenu_20250523_20250631_20250653_20251217.cpp">
+  <component name="RunManager" selected="C/C++ File.gui_main.cpp">
     <configuration name="CS213_A1_Part1_SectionMenu_20250523_20250631_20250653_20251217.cpp" type="CppFileRunConfiguration" factoryName="CppFileRunConfiguration" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Image_Processing" TARGET_NAME="CS213_A1_Part1_SectionMenu_20250523_20250631_20250653_20251217.cpp" CONFIG_NAME="CS213_A1_Part1_SectionMenu_20250523_20250631_20250653_20251217.cpp">
       <option name="sourceFile" value="CS213_A1_Part1_SectionMenu_20250523_20250631_20250653_20251217.cpp" />
       <method v="2">
@@ -82,24 +80,36 @@
         <option name="com.jetbrains.cidr.cpp.runfile.CppFileBuildBeforeRunTaskProvider$BasicBuildBeforeRunTask" enabled="true" />
       </method>
     </configuration>
+    <configuration name="gui_main.cpp" type="CppFileRunConfiguration" factoryName="CppFileRunConfiguration" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Image_Processing" TARGET_NAME="gui_main.cpp" CONFIG_NAME="gui_main.cpp">
+      <option name="sourceFile" value="gui_main.cpp" />
+      <method v="2">
+        <option name="com.jetbrains.cidr.cpp.runfile.CppFileBuildBeforeRunTaskProvider$BasicBuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
   </component>
-  <component name="SelectedDebugProfileService">{
-  &quot;profileIdByStamp&quot;: [
+  <component name="SelectedDebugProfileService"><![CDATA[{
+  "profileIdByStamp": [
     {
-      &quot;first&quot;: {
-        &quot;##RUN_CONFIGURATION##&quot;: &quot;C/C++ File.CS213_A1_Part1_SectionMenu_20250523_20250631_20250653_20251217.cpp&quot;
+      "first": {
+        "##RUN_CONFIGURATION##": "C/C++ File.CS213_A1_Part1_SectionMenu_20250523_20250631_20250653_20251217.cpp"
       },
-      &quot;second&quot;: &quot;c4f5bed9-c008-421e-9a9e-fcdae846594b&quot;
+      "second": "c4f5bed9-c008-421e-9a9e-fcdae846594b"
     },
     {
-      &quot;first&quot;: {
-        &quot;##RUN_CONFIGURATION##&quot;: &quot;C/C++ File.Image_Processing.cpp&quot;
+      "first": {
+        "##RUN_CONFIGURATION##": "C/C++ File.gui_main.cpp"
       },
-      &quot;second&quot;: &quot;c4f5bed9-c008-421e-9a9e-fcdae846594b&quot;
+      "second": "c4f5bed9-c008-421e-9a9e-fcdae846594b"
+    },
+    {
+      "first": {
+        "##RUN_CONFIGURATION##": "C/C++ File.Image_Processing.cpp"
+      },
+      "second": "c4f5bed9-c008-421e-9a9e-fcdae846594b"
     }
   ],
-  &quot;modificationCount&quot;: 4
-}</component>
+  "modificationCount": 6
+}]]></component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="7452eaf3-0dc1-4b68-b5d5-fef70e5cda26" name="Changes" comment="" />
