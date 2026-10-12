@@ -1,9 +1,25 @@
 /*
-team members:-  
-Mazen Sameh     ID: 20250523    Filters: 1, 5, 9,  13, 17, 18 Menu Maker S1 & S2
-Marwan Yahia    ID: 20250631    Filters: 2, 6, 10, 14  S19 & S20
-Moaz Nasser     ID: 20250653    Filters: 3, 7, 11, 15  S35 & S36
-Aabed Yasser    ID: 20251217    Filters: 4, 8, 12, 16  S35 & S36
+========================================================================================
+Faculty of Computers and Artificial Intelligence - Cairo University
+CS213: Object-Oriented Programming (Fall 2026)
+Assignment #1 - Part 2 (Beast Level: 18 Filters + CLI Menu / GUI)
+Under Supervision of: Dr. Mohammad El-Ramly
+
+Program Description:
+This program is an interactive image processing console application that allows users
+to load images (.jpg, .bmp, .png, .tga), apply image manipulation filters (including
+the 18 required standard and beast-level filters), and save the results safely.
+
+Team Members & Work Breakdown:
+1. Mazen Sameh     - ID: 20250523 - S1, S2   - Filters: 1, 5, 9, 13, 17, 18 + Menu
+2. Marwan Yahia    - ID: 20250631 - S19, S20 - Filters: 2, 6, 10, 14
+3. Moaz Nasser     - ID: 20250653 - S35, S36 - Filters: 3, 7, 11, 15
+4. Aabed Yasser    - ID: 20251217 - S35, S36 - Filters: 4, 8, 12, 16
+
+GitHub Repository: https://github.com/mazensameh770-dev/Image_Processing
+Video Demo Link:   https://youtu.be/kShxfKF6yW8
+Shared Document:   https://drive.google.com/drive/folders/1eRdCs7IcBTgaW9t67nIBU7kQJzNBSpEw?usp=drive_link
+========================================================================================
 */
 #include <iostream>
 #include <utility>
@@ -73,7 +89,6 @@ void printMenu()
     cout << "0) Exit\n";
     cout << "Enter your choice: ";
 }
-
 
 bool loadImageSafe(Image &image, string &currentFilename)
 {
@@ -1079,10 +1094,14 @@ void SkewImage(Image &image) // Filter 17 (Mazen - Bouns Level)
 
 void OilPainting(Image &image, int radius, int intensityLevels) // Filter 18 (Mazen - Bouns Level)
 {
-    if (radius < 1) radius = 1;
-    if (radius > 10) radius = 10;
-    if (intensityLevels < 2) intensityLevels = 2;
-    if (intensityLevels > 20) intensityLevels = 20;
+    if (radius < 1)
+        radius = 1;
+    if (radius > 10)
+        radius = 10;
+    if (intensityLevels < 2)
+        intensityLevels = 2;
+    if (intensityLevels > 20)
+        intensityLevels = 20;
 
     Image result(image.width, image.height);
 
@@ -1297,8 +1316,8 @@ void Posterize(Image &image, int levels)
         {
             for (int c = 0; c < 3; ++c)
             {
-                int bucket = image(x, y, c) * levels / 256;  // 0 .. levels-1
-                int v = bucket * 255 / (levels - 1);         // top bucket becomes exactly 255
+                int bucket = image(x, y, c) * levels / 256; // 0 .. levels-1
+                int v = bucket * 255 / (levels - 1);        // top bucket becomes exactly 255
                 image(x, y, c) = (unsigned char)v;
             }
         }
@@ -1505,8 +1524,7 @@ void HeatMap(Image &image)
         {0, 255, 255},
         {0, 255, 0},
         {255, 255, 0},
-        {255, 0, 0}
-    };
+        {255, 0, 0}};
 
     for (int y = 0; y < image.height; ++y)
     {
@@ -1515,8 +1533,9 @@ void HeatMap(Image &image)
             double gray = 0.299 * image(x, y, 0) + 0.587 * image(x, y, 1) + 0.114 * image(x, y, 2);
             double pos = gray / 255.0 * 4.0; // position along the 4 gradient segments
             int seg = (int)pos;
-            if (seg > 3) seg = 3;
-            double f = pos - seg;            // how far into this segment
+            if (seg > 3)
+                seg = 3;
+            double f = pos - seg; // how far into this segment
 
             for (int c = 0; c < 3; ++c)
             {
@@ -1569,7 +1588,8 @@ void Vignette(Image &image, double percent)
     double cx = (image.width - 1) / 2.0;
     double cy = (image.height - 1) / 2.0;
     double maxDist = sqrt(cx * cx + cy * cy);
-    if (maxDist == 0) return;
+    if (maxDist == 0)
+        return;
 
     for (int y = 0; y < image.height; ++y)
     {
@@ -1577,7 +1597,8 @@ void Vignette(Image &image, double percent)
         {
             double d = sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy)) / maxDist; // 0 center .. 1 corner
             double factor = 1.0 - strength * d * d;
-            if (factor < 0) factor = 0;
+            if (factor < 0)
+                factor = 0;
 
             for (int c = 0; c < 3; ++c)
             {
@@ -1619,7 +1640,8 @@ void Pixelate(Image &image, int block)
             {
                 for (int x = bx; x < endX; ++x)
                 {
-                    for (int c = 0; c < 3; ++c) sum[c] += image(x, y, c);
+                    for (int c = 0; c < 3; ++c)
+                        sum[c] += image(x, y, c);
                     ++count;
                 }
             }
@@ -1628,7 +1650,8 @@ void Pixelate(Image &image, int block)
             {
                 for (int x = bx; x < endX; ++x)
                 {
-                    for (int c = 0; c < 3; ++c) image(x, y, c) = (unsigned char)(sum[c] / count);
+                    for (int c = 0; c < 3; ++c)
+                        image(x, y, c) = (unsigned char)(sum[c] / count);
                 }
             }
         }
@@ -1677,11 +1700,16 @@ void HistogramEqualization(Image &image)
     int cdfMin = 0;
     for (int i = 0; i < 256; ++i)
     {
-        if (hist[i] > 0) { cdfMin = cdf[i]; break; }
+        if (hist[i] > 0)
+        {
+            cdfMin = cdf[i];
+            break;
+        }
     }
 
     int total = w * h;
-    if (total == cdfMin) return; // flat image, nothing to equalize
+    if (total == cdfMin)
+        return; // flat image, nothing to equalize
 
     int lut[256];
     for (int i = 0; i < 256; ++i)
@@ -1700,7 +1728,8 @@ void HistogramEqualization(Image &image)
 
             if (oldLum == 0)
             {
-                for (int c = 0; c < 3; ++c) image(x, y, c) = (unsigned char)newLum;
+                for (int c = 0; c < 3; ++c)
+                    image(x, y, c) = (unsigned char)newLum;
             }
             else
             {
@@ -1718,10 +1747,9 @@ void HistogramEqualization(Image &image)
 void Sharpen(Image &image)
 {
     int k[3][3] = {
-        { 0, -1,  0},
-        {-1,  5, -1},
-        { 0, -1,  0}
-    };
+        {0, -1, 0},
+        {-1, 5, -1},
+        {0, -1, 0}};
 
     Image result(image.width, image.height);
 
@@ -1755,9 +1783,8 @@ void Emboss(Image &image)
     int w = image.width, h = image.height;
     int k[3][3] = {
         {-2, -1, 0},
-        {-1,  1, 1},
-        { 0,  1, 2}
-    };
+        {-1, 1, 1},
+        {0, 1, 2}};
 
     // gray copy, so the image itself can be overwritten safely afterwards
     vector<int> gray(w * h);
@@ -1803,7 +1830,8 @@ void MotionBlur(Image &image, int n)
                 int sum = 0, count = 0;
                 for (int k = x - half; k <= x + half; ++k) // same row only
                 {
-                    if (k < 0 || k >= image.width) continue;
+                    if (k < 0 || k >= image.width)
+                        continue;
                     sum += image(k, y, c);
                     ++count;
                 }
@@ -1847,7 +1875,8 @@ void MedianFilter(Image &image, int radius)
                     for (int dx = -radius; dx <= radius; ++dx)
                     {
                         int nx = x + dx, ny = y + dy;
-                        if (nx < 0 || nx >= image.width || ny < 0 || ny >= image.height) continue;
+                        if (nx < 0 || nx >= image.width || ny < 0 || ny >= image.height)
+                            continue;
                         vals.push_back(image(nx, ny, c));
                     }
                 }
@@ -1898,7 +1927,8 @@ void PencilSketch(Image &image, int r)
             int sum = 0, count = 0;
             for (int k = x - r; k <= x + r; ++k)
             {
-                if (k < 0 || k >= w) continue;
+                if (k < 0 || k >= w)
+                    continue;
                 sum += inv[y * w + k];
                 ++count;
             }
@@ -1912,7 +1942,8 @@ void PencilSketch(Image &image, int r)
             int sum = 0, count = 0;
             for (int k = y - r; k <= y + r; ++k)
             {
-                if (k < 0 || k >= h) continue;
+                if (k < 0 || k >= h)
+                    continue;
                 sum += tmp[k * w + x];
                 ++count;
             }
@@ -1972,11 +2003,8 @@ void Cartoon(Image &image, int levels, int edgeThreshold)
     {
         for (int x = 0; x < w; ++x)
         {
-            int gx = -G(x - 1, y - 1) + G(x + 1, y - 1)
-                     - 2 * G(x - 1, y) + 2 * G(x + 1, y)
-                     - G(x - 1, y + 1) + G(x + 1, y + 1);
-            int gy = -G(x - 1, y - 1) - 2 * G(x, y - 1) - G(x + 1, y - 1)
-                     + G(x - 1, y + 1) + 2 * G(x, y + 1) + G(x + 1, y + 1);
+            int gx = -G(x - 1, y - 1) + G(x + 1, y - 1) - 2 * G(x - 1, y) + 2 * G(x + 1, y) - G(x - 1, y + 1) + G(x + 1, y + 1);
+            int gy = -G(x - 1, y - 1) - 2 * G(x, y - 1) - G(x + 1, y - 1) + G(x - 1, y + 1) + 2 * G(x, y + 1) + G(x + 1, y + 1);
             edge[y * w + x] = abs(gx) + abs(gy);
         }
     }
@@ -2039,7 +2067,8 @@ void Bloom(Image &image, int threshold, int r, double strength)
             int lum = (int)(0.299 * image(x, y, 0) + 0.587 * image(x, y, 1) + 0.114 * image(x, y, 2));
             if (lum >= threshold)
             {
-                for (int c = 0; c < 3; ++c) layer[(y * w + x) * 3 + c] = image(x, y, c);
+                for (int c = 0; c < 3; ++c)
+                    layer[(y * w + x) * 3 + c] = image(x, y, c);
             }
         }
     }
@@ -2054,7 +2083,8 @@ void Bloom(Image &image, int threshold, int r, double strength)
                 int sum = 0, count = 0;
                 for (int k = x - r; k <= x + r; ++k)
                 {
-                    if (k < 0 || k >= w) continue;
+                    if (k < 0 || k >= w)
+                        continue;
                     sum += layer[(y * w + k) * 3 + c];
                     ++count;
                 }
@@ -2071,7 +2101,8 @@ void Bloom(Image &image, int threshold, int r, double strength)
                 int sum = 0, count = 0;
                 for (int k = y - r; k <= y + r; ++k)
                 {
-                    if (k < 0 || k >= h) continue;
+                    if (k < 0 || k >= h)
+                        continue;
                     sum += tmp[(k * w + x) * 3 + c];
                     ++count;
                 }
@@ -2252,7 +2283,8 @@ void Fisheye(Image &image, double p)
 {
     double cx = (image.width - 1) / 2.0;
     double cy = (image.height - 1) / 2.0;
-    if (cx == 0 || cy == 0) return;
+    if (cx == 0 || cy == 0)
+        return;
 
     Image result(image.width, image.height);
 

@@ -1,3 +1,28 @@
+/*
+========================================================================================
+Faculty of Computers and Artificial Intelligence - Cairo University
+CS213: Object-Oriented Programming (Fall 2026)
+Assignment #1 - Part 2 (Beast Level: 18 Filters + Graphical User Interface)
+Under Supervision of: Dr. Mohammad El-Ramly
+
+Program Description:
+This application provides a comprehensive Interactive Graphical User Interface (GUI)
+for image processing, built using Dear ImGui, GLFW, and OpenGL 3.
+It supports full image loading and saving (JPG, PNG, BMP, TGA) along with an interactive
+visual workspace featuring real-time parameter tweaking for 18 distinct filters.
+
+Team Members & Work Breakdown:
+1. Mazen Sameh     - ID: 20250523 - S1, S2   - Filters: 1, 5, 9, 13, 17, 18 + Menu
+2. Marwan Yahia    - ID: 20250631 - S19, S20 - Filters: 2, 6, 10, 14
+3. Moaz Nasser     - ID: 20250653 - S35, S36 - Filters: 3, 7, 11, 15
+4. Aabed Yasser    - ID: 20251217 - S35, S36 - Filters: 4, 8, 12, 16 + GUI Integration
+
+GitHub Repository: https://github.com/mazensameh770-dev/Image_Processing
+Video Demo Link:   https://youtu.be/kShxfKF6yW8
+Shared Document:   https://drive.google.com/drive/folders/1eRdCs7IcBTgaW9t67nIBU7kQJzNBSpEw?usp=drive_link
+========================================================================================
+*/
+
 #include <iostream>
 #include <utility>
 #include <algorithm>
@@ -510,20 +535,38 @@ int main() {
     ImGui_ImplOpenGL3_Init("#version 130");
 
     string defaultFile = "luffy.jpg";
-    Image originalImage(defaultFile);
+    Image originalImage;
+    string statusMessage;
+    try {
+        originalImage = Image(defaultFile);
+        statusMessage = "Loaded " + defaultFile + " successfully!";
+    }
+    catch (...) {
+        // Fallback default image in case luffy.jpg is not found at startup
+        originalImage = Image(800, 600);
+        for (int x = 0; x < 800; ++x) {
+            for (int y = 0; y < 600; ++y) {
+                originalImage(x, y, 0) = 45;
+                originalImage(x, y, 1) = 45;
+                originalImage(x, y, 2) = 55;
+            }
+        }
+        statusMessage = "Ready. Please specify an image path and click 'Load Image'.";
+    }
     Image currentImage = originalImage;
     GLuint textureID = LoadTextureFromImage(currentImage);
 
     char loadBuffer[256] = "luffy.jpg";
     char saveBuffer[256] = "output.jpg";
-    char mergeBuffer[256] = "second.jpg";
-    string statusMessage = "Loaded luffy.jpg successfully!";
+    char mergeBuffer[256] = "samurai.jpg";
 
     // Interactive Parameter States
     int frameChoice = 1;
     float frameColor[3] = { 0.0f, 0.0f, 0.0f };
     int flipChoice = 1;
-    int rotateAngle = 90;
+    static int rotateChoiceIdx = 0;
+    const char* rotateOptions[] = { "90 Degrees", "180 Degrees", "270 Degrees" };
+    int angles[] = { 90, 180, 270 };
     float darkenFactor = 20.0f; // percentage
     int resizeW = currentImage.width;
     int resizeH = currentImage.height;
@@ -605,7 +648,10 @@ int main() {
         // 4. Add Frame (Mapped to filter 4)
         if (ImGui::Button("4) Add Frame", ImVec2(185, 25))) {
             Frame(currentImage, frameChoice, (int)(frameColor[0] * 255), (int)(frameColor[1] * 255), (int)(frameColor[2] * 255));
-            UpdateTexture(textureID, currentImage); statusMessage = "Applied Frame.";
+            UpdateTexture(textureID, currentImage);
+            resizeW = currentImage.width;
+            resizeH = currentImage.height;
+            statusMessage = "Applied Frame.";
         }
         ImGui::RadioButton("Simple", &frameChoice, 1); ImGui::SameLine();
         ImGui::RadioButton("Fancy", &frameChoice, 2);
@@ -620,15 +666,16 @@ int main() {
         ImGui::SameLine();
         // 6. Rotate Image
         if (ImGui::Button("6) Rotate Image", ImVec2(185, 25))) {
-            rotateImage(currentImage, rotateAngle); UpdateTexture(textureID, currentImage); resizeW = currentImage.width; resizeH = currentImage.height; statusMessage = "Applied Rotation.";
+            int selectedAngle = angles[rotateChoiceIdx];
+            rotateImage(currentImage, selectedAngle);
+            UpdateTexture(textureID, currentImage);
+            resizeW = currentImage.width;
+            resizeH = currentImage.height;
+            statusMessage = "Applied Rotation (" + to_string(selectedAngle) + " deg).";
         }
         ImGui::RadioButton("H-Flip", &flipChoice, 1); ImGui::SameLine(); ImGui::RadioButton("V-Flip", &flipChoice, 2);
-        ImGui::SetNextItemWidth(120);
-        ImGui::Combo("Angle", &rotateAngle, "90\0\0180\0\0270\0"); // maps indices or values cleanly
-        // Quick correction for combo values
-        if (rotateAngle == 0) rotateAngle = 90;
-        else if (rotateAngle == 1) rotateAngle = 180;
-        else if (rotateAngle == 2) rotateAngle = 270;
+        ImGui::SetNextItemWidth(140);
+        ImGui::Combo("Angle", &rotateChoiceIdx, rotateOptions, IM_ARRAYSIZE(rotateOptions));
 
         ImGui::Separator();
 
@@ -663,7 +710,11 @@ int main() {
 
         // 11. Crop Image
         if (ImGui::Button("11) Crop Image", ImVec2(185, 25))) {
-            CropImage(currentImage, cropX, cropY, cropW, cropH); UpdateTexture(textureID, currentImage); statusMessage = "Cropped image.";
+            CropImage(currentImage, cropX, cropY, cropW, cropH);
+            UpdateTexture(textureID, currentImage);
+            resizeW = currentImage.width;
+            resizeH = currentImage.height;
+            statusMessage = "Cropped image.";
         }
         ImGui::SameLine();
         // 12. Blur Image
@@ -698,7 +749,11 @@ int main() {
         // 17. Image Skewing
         ImGui::SliderFloat("Skew Angle", &skewAngle, -60.0f, 60.0f);
         if (ImGui::Button("17) Apply Skew", ImVec2(185, 25))) {
-            SkewImage(currentImage, skewAngle); UpdateTexture(textureID, currentImage); statusMessage = "Applied Skew.";
+            SkewImage(currentImage, skewAngle);
+            UpdateTexture(textureID, currentImage);
+            resizeW = currentImage.width;
+            resizeH = currentImage.height;
+            statusMessage = "Applied Skew.";
         }
         ImGui::SameLine();
         // 18. Oil painting

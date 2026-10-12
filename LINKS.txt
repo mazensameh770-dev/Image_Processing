@@ -1,0 +1,23 @@
+========================================================================================
+Faculty of Computers and Artificial Intelligence - Cairo University
+CS213: Object-Oriented Programming (Fall 2026)
+Assignment #1 - Part 2 (Beast Level: 18 Filters + GUI)
+Under Supervision of: Dr. Mohammad El-Ramly
+========================================================================================
+
+Team Members:
+1. Mazen Sameh     - ID: 20250523 - S1, S2
+2. Marwan Yahia    - ID: 20250631 - S19, S20
+3. Moaz Nasser     - ID: 20250653 - S35, S36
+4. Aabed Yasser    - ID: 20251217 - S35, S36
+
+----------------------------------------------------------------------------------------
+1. Video Demo Link (Google Drive / YouTube):
+   https://youtu.be/kShxfKF6yW8
+
+2. Shared Document Link (Google Docs / Report):
+   https://drive.google.com/drive/folders/1eRdCs7IcBTgaW9t67nIBU7kQJzNBSpEw?usp=drive_link
+
+3. GitHub Repository Link:
+   https://github.com/mazensameh770-dev/Image_Processing
+========================================================================================
