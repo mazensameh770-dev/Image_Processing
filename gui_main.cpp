@@ -19,7 +19,7 @@ Team Members & Work Breakdown:
 
 GitHub Repository: https://github.com/mazensameh770-dev/Image_Processing
 Video Demo Link:   https://youtu.be/kShxfKF6yW8
-Shared Document:   https://drive.google.com/drive/folders/1eRdCs7IcBTgaW9t67nIBU7kQJzNBSpEw?usp=drive_link
+Shared Document:   https://1drv.ms/w/c/0cee5b01585f8e17/IQDLkHIFrkXmRKeHkVJfaaWDAer2iIFgBY0n5Pf5HGNC1mI?e=KkRUWG
 ========================================================================================
 */
 
